@@ -1,0 +1,11 @@
+
+student box
+192.168.4.#
+# is 1-16
+
+creds
+student#:password#
+
+exploitable host 192 .168.3.200
+
+*** python -c 'import pty;pty.spawn("/bin/bash");'
