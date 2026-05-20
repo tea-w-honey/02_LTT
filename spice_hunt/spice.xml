@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.99 scan initiated Mon May 18 13:54:51 2026 as: /usr/lib/nmap/nmap -&#45;privileged -Pn -sT -p- -oX spice.xml 10.64.160.3 -->
+<nmaprun scanner="nmap" args="/usr/lib/nmap/nmap -&#45;privileged -Pn -sT -p- -oX spice.xml 10.64.160.3" start="1779126891" startstr="Mon May 18 13:54:51 2026" version="7.99" xmloutputversion="1.05">
+<scaninfo type="connect" protocol="tcp" numservices="65535" services="1-65535"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<taskprogress task="Connect Scan" time="1779126893" percent="0.55"/>
+<taskprogress task="Connect Scan" time="1779126895" percent="2.13" remaining="138" etc="1779127033"/>
+<taskprogress task="Connect Scan" time="1779126896" percent="3.47" remaining="112" etc="1779127007"/>
+<taskprogress task="Connect Scan" time="1779126939" percent="81.12" remaining="11" etc="1779126950"/>
+<taskprogress task="Connect Scan" time="1779126944" percent="87.76" remaining="8" etc="1779126951"/>
+<taskprogress task="Connect Scan" time="1779126948" percent="98.92" remaining="1" etc="1779126949"/>
+<host starttime="1779126892" endtime="1779126949"><status state="up" reason="user-set" reason_ttl="0"/>
+<address addr="10.64.160.3" addrtype="ipv4"/>
+<hostnames>
+</hostnames>
+<ports><extraports state="closed" count="65532">
+<extrareasons reason="conn-refused" count="65532" proto="tcp" ports="1-20,23-79,81-65535"/>
+</extraports>
+<port protocol="tcp" portid="21"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="ftp" method="table" conf="3"/></port>
+<port protocol="tcp" portid="22"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="ssh" method="table" conf="3"/></port>
+<port protocol="tcp" portid="80"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="http" method="table" conf="3"/></port>
+</ports>
+<times srtt="47332" rttvar="6750" to="100000"/>
+</host>
+<runstats><finished time="1779126949" timestr="Mon May 18 13:55:49 2026" summary="Nmap done at Mon May 18 13:55:49 2026; 1 IP address (1 host up) scanned in 57.94 seconds" elapsed="57.94" exit="success"/><hosts up="1" down="0" total="1"/>
+</runstats>
+</nmaprun>
