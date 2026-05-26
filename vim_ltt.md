@@ -103,12 +103,11 @@ Prepend a `<number>` to repeat a motion that many times.
 | `A`         | Jump to end of line and enter INSERT mode             |
 | `o`         | New line below cursor, enter INSERT mode              |
 | `O`         | New line above cursor, enter INSERT mode              |
-| `e`         | Jump to end of next word                              |
 | `d`         | Delete operator                                       |
 | `dd`        | Delete entire line                                    |
 | `u`         | Undo                                                  |
 | `y`         | Yank (copy)                                           |
-| `p`         | Put (paste after cursor, or after a delete)           |
+| `p`         | Put (paste after cursor, from yank or delete)         |
 | `r<char>`   | Replace character under cursor with `<char>`          |
 | `c`         | Change operator (like delete, but enters INSERT mode) |
 
