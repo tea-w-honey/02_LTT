@@ -42,11 +42,11 @@
 |---------|---------|
 |vim `<file>`                   | Open a file |
 |vim +[num] `<file>`            | Open on a specific line number            |
-|vim +/`<pattern>` `<file>`     | Open on the first match of a pattern      |
+|vim +/`<pattern> <file>`       | Open on the first match of a pattern      |
 |vim -b `<file>`                | Open in binary mode                       |
 |    :%!xxd                     | Pair with vim -b to get hex dump view     |
-|vim -d `<file1>` `<file2>`     | Open in diff mode (up to 4 files)         |
-|vim -i `<viminfo>` `<file>`    | Specify a viminfo file (use NONE to skip) |
+|vim -d `<file1> <file2>`       | Open in diff mode (up to 4 files)         |
+|vim -i `<viminfo> <file>`      | Specify a viminfo file (use NONE to skip) |
 |vim -r/-L `<file>`             | List swap files for recovery              |
 |vim -r `<file>`.swp            | Recover from a swap file                  |
 
@@ -97,7 +97,7 @@ Prepend a `<number>` to repeat a motion that many times.
 | Key / Command | Action |
 |---------------|--------|
 | `x` / `Del` | Delete character under cursor                         |
-| 'a'         | Jump to end of word and enter INSERT mode             |
+| `a`         | Jump to end of word and enter INSERT mode             |
 | `A`         | Jump to end of line and enter INSERT mode             |
 | `o`         | New line below cursor, enter INSERT mode              |
 | `O`         | New line above cursor, enter INSERT mode              |
