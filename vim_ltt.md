@@ -5,10 +5,12 @@
 - vim = Vi IMproved
     - vi = Visual Editor
 - Modal editor — different actions depend on which mode you are working in
-    - **Normal (Command) Mode:** Initial state when opening a file; allows the input of commands
-    - **Insert Mode:** Used to edit the file. Enter with `i` or `Insert` from Normal mode
-    - **Visual Mode:** Allows highlighting and manipulation. Enter with `v` or `Ctrl+v` from Normal mode
-    - **Replace Mode:** Type over existing text. Enter with `R` from Normal mode, or `Insert` from Insert mode
+| Mode | Purpose | Command(s) |
+|------|---------|------------|
+| **Normal (Command) Mode** | Initial state when opening a file; allows the input of commands | `esc` |
+| **Insert Mode**           | Used to edit the file                                           | `i` / `Insert` from Normal mode |
+| **Visual Mode**           | Allows highlighting and manipulation                            | `v` / `Ctrl+v` from Normal mode |
+| **Replace Mode**          | Type over existing text                                         | `R` from Normal mode / `Insert` from Insert mode |
 
 ---
 
