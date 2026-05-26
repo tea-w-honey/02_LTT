@@ -38,17 +38,18 @@
 
 ### Opening a File
 
-```
-vim `<file>`                        Open a file
-vim +[num] `<file>`                 Open on a specific line number
-vim +/`<pattern>` `<file>`          Open on the first match of a pattern
-vim -b `<file>`                     Open in binary mode
-    :%!xxd                          (use inside vim to switch to hex dump view)
-vim -d `<file1>` `<file2>`          Open in diff mode (up to 4 files)
-vim -i `<viminfo>` `<file>`         Specify a viminfo file (use NONE to skip)
-vim -r/-L `<file>`                  List swap files for recovery
-vim -r `<file>`.swp                 Recover from a swap file
-```
+| Command | Purpose |
+|---------|---------|
+|vim `<file>`                   | Open a file |
+|vim +[num] `<file>`            | Open on a specific line number            |
+|vim +/`<pattern>` `<file>`     | Open on the first match of a pattern      |
+|vim -b `<file>`                | Open in binary mode                       |
+|    :%!xxd                     | Pair with vim -b to get hex dump view     |
+|vim -d `<file1>` `<file2>`     | Open in diff mode (up to 4 files)         |
+|vim -i `<viminfo>` `<file>`    | Specify a viminfo file (use NONE to skip) |
+|vim -r/-L `<file>`             | List swap files for recovery              |
+|vim -r `<file>`.swp            | Recover from a swap file                  |
+
 ---
 
 ### Operating in the Vim Environment
@@ -62,21 +63,21 @@ vim -r `<file>`.swp                 Recover from a swap file
 
 | Key | Action |
 |-----|--------|
-| `i`   | Enter INSERT mode at cursor |
-| `I`   | Enter INSERT mode at start of line |
-| `v`   | Enter VISUAL mode |
-| `V`   | Enter VISUAL-LINE mode |
-| `R`   | Enter REPLACE mode |
+| `i`   | Enter INSERT mode at cursor                 |
+| `I`   | Enter INSERT mode at start of line          |
+| `v`   | Enter VISUAL mode                           |
+| `V`   | Enter VISUAL-LINE mode                      |
+| `R`   | Enter REPLACE mode                          |
 | `Esc` | Exit current mode and return to NORMAL mode |
 
 #### Saving and Exiting
 
 | Command | Action |
 |---------|--------|
-| `:w`        | Save |
-| `:w <name>` | Save as a new name |
-| `:q`        | Quit |
-| `:wq`       | Save and quit |
+| `:w`        | Save                                    |
+| `:w <name>` | Save as a new name                      |
+| `:q`        | Quit                                    |
+| `:wq`       | Save and quit                           |
 | `:q!`       | Quit without saving (or from read-only) |
 
 #### Copy and Paste from inside Vim to Outside Vim
@@ -95,23 +96,23 @@ Prepend a `<number>` to repeat a motion that many times.
 
 | Key / Command | Action |
 |---------------|--------|
-| `x` / `Del` | Delete character under cursor |
-| `A`         | Jump to end of line and enter INSERT mode |
-| `o`         | New line below cursor, enter INSERT mode |
-| `O`         | New line above cursor, enter INSERT mode |
-| `e`         | Jump to end of next word |
-| `d`         | Delete operator |
-| `dd`        | Delete entire line |
-| `u`         | Undo |
-| `y`         | Yank (copy) |
-| `p`         | Put (paste after cursor, or after a delete) |
-| `r<char>`   | Replace character under cursor with `<char>` |
+| `x` / `Del` | Delete character under cursor                         |
+| `A`         | Jump to end of line and enter INSERT mode             |
+| `o`         | New line below cursor, enter INSERT mode              |
+| `O`         | New line above cursor, enter INSERT mode              |
+| `e`         | Jump to end of next word                              |
+| `d`         | Delete operator                                       |
+| `dd`        | Delete entire line                                    |
+| `u`         | Undo                                                  |
+| `y`         | Yank (copy)                                           |
+| `p`         | Put (paste after cursor, or after a delete)           |
+| `r<char>`   | Replace character under cursor with `<char>`          |
 | `c`         | Change operator (like delete, but enters INSERT mode) |
 
 | Motion | Purpose |
 |--------|---------|
-| `$` | From Cursor to End of Line |
-| `e` | From Cursor to End of Word |
+| `$` | From Cursor to End of Line        |
+| `e` | From Cursor to End of Word        |
 | `w` | From Cursor to Start of Next Word |
 
 
@@ -121,9 +122,9 @@ Prepend a `<number>` to repeat a motion that many times.
 | Key | Action |
 |-----|--------|
 | `Ctrl+g` | Show file name and status |
-| `G`      | Jump to end of file |
+| `G`      | Jump to end of file       |
 | `<#>G`   | Jump to line number `<#>` |
-| `gg`     | Jump to start of file |
+| `gg`     | Jump to start of file     |
 
 ---
 
@@ -148,14 +149,14 @@ Prepend a `<number>` to repeat a motion that many times.
 
 | Command | Action |
 |---------|--------|
-| `/<phrase>`     | Search file for a phrase |
-| `%`             | Jump to matching parenthesis/bracket |
-| `:s/old/new/`   | Replace first match on current line |
-| `:%s/old/new/g` | Replace all matches in file |
+| `/<phrase>`     | Search file for a phrase                 |
+| `%`             | Jump to matching parenthesis/bracket     |
+| `:s/old/new/`   | Replace first match on current line      |
+| `:%s/old/new/g` | Replace all matches in file              |
 | `:%s/old/new/c` | Replace with confirmation for each match |
-| `:set ic`       | Ignore case in searches |
-| `:set hls`      | Highlight all search matches |
-| `:set is`       | Highlight matches as you type |
+| `:set ic`       | Ignore case in searches                  |
+| `:set hls`      | Highlight all search matches             |
+| `:set is`       | Highlight matches as you type            |
 
 ---
 
