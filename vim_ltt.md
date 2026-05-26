@@ -43,15 +43,14 @@
 
 | Command | Purpose |
 |---------|---------|
-| `vim <file>`                   | Open a file |
-| `vim +[num] <file>`            | Open on a specific line number            |
-| `vim +/<pattern> <file>`       | Open on the first match of a pattern      |
-| `vim -b <file>`                | Open in binary mode                       |
-|    `:%!xxd`                    | Pair with vim -b to get hex dump view     |
-| `vim -d <file1> <file2>`       | Open in diff mode (up to 4 files)         |
-| `vim -i <viminfo> <file>`      | Specify a viminfo file (use NONE to skip) |
-| `vim -r/-L <file>`             | List swap files for recovery              |
-| `vim -r <file>.swp`            | Recover from a swap file                  |
+| `vim <file>`                   | Open a file                                        |
+| `vim +[num] <file>`            | Open on a specific line number                     |
+| `vim +/<pattern> <file>`       | Open on the first match of a pattern               |
+| `vim -b <file>`                | Open in binary mode; Pair with `:%!xxd` for Hexdum |
+| `vim -d <file1> <file2>`       | Open in diff mode (up to 4 files)                  |
+| `vim -i <viminfo> <file>`      | Specify a viminfo file (use NONE to skip)          |
+| `vim -r/-L <file>`             | List swap files for recovery                       |
+| `vim -r <file>.swp`            | Recover from a swap file                           |
 
 ---
 
