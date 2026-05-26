@@ -5,6 +5,7 @@
 - vim = Vi IMproved
     - vi = Visual Editor
 - Modal editor — different actions depend on which mode you are working in
+
 | Mode | Purpose | Command(s) |
 |------|---------|------------|
 | **Normal (Command) Mode** | Initial state when opening a file; allows the input of commands | `esc` |
