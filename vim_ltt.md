@@ -182,6 +182,30 @@ Prepend a `<number>` to repeat a motion that many times.
 
 ---
 
+## Try it yourself
+1. Theres a fox where a bunny should be.
+2. What topic is covered under line 18?
+    - Answer:
+3. is the capital of New Mexico.
+4. Theres an extra Albuquerque word in this line
+5. There a missing word in this sentence: "is home to the Ballon Fiesta"
+6. Run this command in your terminal: echo -e "I can copy and paste" > test.txt
+7. ls from vim and show the output bellow:
+8. I need help what does help do?
+    - Answer:
+9. Clean asd qwe up 7xf this hello world sentence
+10. Organize My grocery list
+    2. Hamburger Patties
+    3. Buns
+    6. Tomatoes
+    4. Bacon
+    1. Peanut Butter
+    5. Jalepenos
+
+
+---
+
+
 ## Sources
 
 - `vimtutor` (run from terminal)
