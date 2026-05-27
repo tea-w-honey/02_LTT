@@ -194,13 +194,13 @@ Prepend a `<number>` to repeat a motion that many times.
 8. I need help what does help do?
     - Answer:
 9. Clean asd qwe up 7xf this hello world sentence
-10. Organize My grocery list
-    2. Hamburger Patties
-    3. Buns
-    6. Tomatoes
-    4. Bacon
-    1. Peanut Butter
-    5. Jalepenos
+10. Organize My grocery list  
+    2. Hamburger Patties  
+    3. Buns  
+    6. Tomatoes  
+    4. Bacon  
+    1. Peanut Butter  
+    5. Jalepenos  
 
 
 ---
