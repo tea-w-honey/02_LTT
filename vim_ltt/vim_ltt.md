@@ -99,7 +99,7 @@ Prepend a `<number>` to repeat a motion that many times.
 | Key / Command | Action |
 |---------------|--------|
 | `x` / `Del` | Delete character under cursor                         |
-| `a`         | Jump to end of word and enter INSERT mode             |
+| `a`         | Shift cursor one space and enter INSERT mode          |
 | `A`         | Jump to end of line and enter INSERT mode             |
 | `o`         | New line below cursor, enter INSERT mode              |
 | `O`         | New line above cursor, enter INSERT mode              |
