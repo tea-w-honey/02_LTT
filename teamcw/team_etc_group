@@ -1,0 +1,12 @@
+adm:x:4:syslog,dale,ubuntu
+cdrom:x:24:dale,ubuntu
+sudo:x:27:dale,ubuntu
+dip:x:30:dale,ubuntu
+plugdev:x:46:dale,ubuntu
+lxd:x:108:dale,root,gyles,ubuntu
+dale:x:1000:
+lpadmin:x:113:dale
+sambashare:x:114:dale
+gyles:x:1001:
+editors:x:1003:dale,gyles
+admin:x:1004:root,gyles
