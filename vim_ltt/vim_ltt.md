@@ -8,9 +8,9 @@
 
 | Mode | Purpose | Command(s) |
 |------|---------|------------|
-| **Normal (Command) Mode** | Initial state when opening a file; allows the input of commands | `esc` |
-| **Insert Mode**           | Used to edit the file                                           | `i` / `Insert` from Normal mode |
-| **Visual Mode**           | Allows highlighting and manipulation                            | `v` / `Ctrl+v` from Normal mode |
+| **Normal (Command) Mode** | Initial state when opening a file; allows the input of commands | `esc`                                            |
+| **Insert Mode**           | Used to edit the file                                           | `i` / `Insert` from Normal mode                  |
+| **Visual Mode**           | Allows highlighting and manipulation                            | `v` / `Ctrl+v` from Normal mode                  |
 | **Replace Mode**          | Type over existing text                                         | `R` from Normal mode / `Insert` from Insert mode |
 
 ---
@@ -31,9 +31,9 @@
 | File | Purpose |
 |------|---------|
 | `.viminfo`   | Stores command history, registers, and marks between sessions |
-| `.vimrc`     | User configuration file |
-| `<name>.vim` | Plugin or script files |
-| `<file>.swp` | Swap file used for recovery |
+| `.vimrc`     | User configuration file                                       |
+| `<name>.vim` | Plugin or script files                                        |
+| `<file>.swp` | Swap file used for recovery                                   |
 
 ---
 
@@ -133,7 +133,7 @@ Prepend a `<number>` to repeat a motion that many times.
 ### Indentation
 
 1. Highlight the desired text (Visual mode)
-2. Press `>` for one indent level, or `<#>>` for multiple levels
+2. Press `>` for one indent level, or `<#>`+`>` for multiple levels
 
 ---
 
@@ -183,13 +183,15 @@ Prepend a `<number>` to repeat a motion that many times.
 ---
 
 ## Try it yourself
+***Try to do this without taking your hands off the keyboard***  
+
 1. Theres a fox where a bunny should be.
 2. What topic is covered under line 18?
     - Answer:
 3. is the capital of New Mexico.
 4. Theres an extra Albuquerque word in this line
 5. There a missing word in this sentence: "is home to the Ballon Fiesta"
-6. Run this command in your terminal: echo -e "I can copy and paste" > test.txt
+6. Run this command in your terminal: echo -e "I can copy and paste\n" > test.txt
 7. ls from vim and show the output bellow:
 8. I need help what does help do?
     - Answer:
