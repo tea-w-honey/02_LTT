@@ -17,7 +17,7 @@
 
 ## History
 
-- **1988:** Started as a port to the Amiga as *Vi IMitation*, by Bram Moolenaar
+- **1988:** Started as a port to the AmigaOS and Amiga family of computers as *Vi IMitation*, by Bram Moolenaar
 - **1991:** Released publicly as Vi IMproved (vim)
 - **1993:** Ported to Unix
 - **1996:** Adds GUI support
