@@ -1,0 +1,23 @@
+Zshrc functions for ops management
+function new_op () {
+    local t_date=$(date +%d-%m-%y)
+    local dir="student13_${t_date}_$1"
+    local target_path="$HOME/opstuff/ops/$dir"
+    mkdir -p $target_path
+    # cp ~/opstuff/checklist "$target_path/checklist"
+    cp ~/opstuff/notes_template "$target_path/notes_$t_date"
+    cp ~/opstuff/NSDB_template "$target_path/NSDB_$t_date"
+}
+function send_op() {
+    local t_date=$(date +%d-%m-%y)
+    local dir="student13_${t_date}_$1"
+    # rm "$dir/checklist"
+    tar -cvf "$dir.tar" $dir
+    scp -O "$dir.tar" student13@10.10.0.200:~
+    mv "$dir.tar" "$HOME/opstuff/ops/tarballs"
+    debrief $2
+}
+function debrief() {
+    echo -e "DEBRIEF:\n\nOperator:SPC Teasdale, William\nMC:MC$1\nAnalyst:EA$1\nDescription: Goal of operation was to ___. Mission was overall successful. Operator redirected through ___. Nonstandards on boxes" 
+}
+

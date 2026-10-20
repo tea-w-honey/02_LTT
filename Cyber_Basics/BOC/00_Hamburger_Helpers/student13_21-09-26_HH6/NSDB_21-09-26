@@ -1,0 +1,166 @@
+***Help Menu***
+F1 - MC Malware Report
+F2 - MC Security Report
+F3 - MC & NSDB Abnormal Logging
+F4 - MC & NSDB Privileged User
+F5 - Timestamp
+F6 - NSDB Malware Report
+F7 - NSDB Security Product Report
+F8 - 
+F9 - 
+F10 - Help (You are here!)
+
+
+=========================
+T1: 10.10.0.1
+=========================
+ X-----------------------
+MC Report:
+
+
+
+
+
+NSDB Report:
+
+
+
+
+
+
+------------------------X
+=========================
+
+=========================
+T2: 192.168.0.10
+=========================
+X-----------------------
+MC Report:
+
+
+
+
+
+NSDB Report:
+
+*****Privileged User Report*****
+Target: T2//192.168.0.10
+User: cinnamon
+Access Time: 2026-09-16 08:30
+Access Method: tty7 // pts1 Local console
+Privileges: sudo
+Activity: Multiple sudo su and bash commands run
+Description: Privileged user actively running sudo commands last idle 3:30s
+Recommendation: Burn off, user active
+*****End of Report*****
+
+*****Abnormal Logging Report*****
+Target: T2//192.168.0.10
+Name: rsyslog
+PID: 5144
+PPID: 1
+User: Root
+Location of config file: /etc/syslog
+Remote IP (hostname if IP cannot be identified): 192.168.0.99
+Network connections: udp  0     0 0.0.0.0:53313  0.0.0.0:*   5144/rsyslogd 
+Documentation: https://man7.org/linman8/rsyslogd.8.html
+Description: rsyslog is configured for remote logging to 192.168.0.99, only rsyslog connection is listening on all NICs
+Recommendation: Burn off
+*****End of Report*****
+
+
+
+
+
+------------------------X
+=========================
+
+=========================
+T3: 192.168.0.23
+=========================
+X-----------------------
+MC Report:
+
+*****Security Product Report*****
+Target: T3//192.168.0.23
+Name: selinux
+Version: 
+(WIN) Primary registry key: 
+(NIX) Config file or install directory: /etc/selinux
+Documentation: https/linux/man-pages/man8/selinux.8.html
+Recommendation: Burn off
+*****End of Report*****
+
+
+
+
+
+NSDB Report:
+
+*****Privileged User Report*****
+Target: T3//192.168.0.23
+User: Centos 
+Access Time: 2026-09-21 13:41
+Access Method: tty2/pts/1; Local console
+Privileges: wheel (sudo)
+Activity: sudo su; watch sudo iptables -t nat -L
+Description: User is using root to watch changes to iptables configurations
+Recommendation: Burn off, MP requires iptables to move to next target.
+*****End of Report*****
+
+*****Abnormal Logging Report*****
+Target: T3//192.168.0.23
+Name:rsyslog
+PID: 971
+PPID: 1
+User: root
+Location of config file: /etc/rsyslog.conf
+Remote IP (hostname if IP cannot be identified): 
+Network connections: udp        0      0 0.0.0.0:41414           0.0.0.0:*                           971/rsyslogd
+Documentation: https://man7.org/linman8/rsyslogd.8.html
+Description: Burn off  
+Recommendation: 
+*****End of Report*****
+
+*****Security Product Report*****
+Name and version of the product: selinux
+Installation folder: /etc/selinux
+Directory location of associated logs: /var/log/audit
+Timestamp of all associated log files: Mon Sep 21 02:55:48 PM EDT 202
+Cloud based?  no
+Can we read the logs? yes 
+If Yes, 5 most recent logs:
+    type=CRED_DISP msg=audit(1790017192.180:7338): pid=10830 uid=0 auid=1000 ses=3 subj=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 msg='op=PAM:setcred grantors=pam_env,pam_fprintd acct="root" exe="/usr/bin/sudo" hostname=Bob addr=? terminal=/dev/pts/1 res=success'UID="root" AUID="centos"
+    type=USER_ACCT msg=audit(1790017193.394:7339): pid=10834 uid=1013 auid=1013 ses=33 subj=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 msg='op=PAM:accounting grantors=pam_unix,pam_localuser acct="student13" exe="/usr/bin/sudo" hostname=Bob addr=? terminal=/dev/pts/11 res=success'UID="student13" AUID="student13"
+    type=USER_CMD msg=audit(1790017193.394:7340): pid=10834 uid=1013 auid=1013 ses=33 subj=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 msg='cwd="/home/useraccounts/student13" cmd=7461696C202D35202F7661722F6C6F672F61756469742F61756469742E6C6F67 exe="/usr/bin/sudo" terminal=pts/11 res=success'UID="student13" AUID="student13"
+    type=CRED_REFR msg=audit(1790017193.394:7341): pid=10834 uid=1013 auid=1013 ses=33 subj=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 msg='op=PAM:setcred grantors=pam_env,pam_fprintd acct="root" exe="/usr/bin/sudo" hostname=Bob addr=? terminal=/dev/pts/11 res=success'UID="student13" AUID="student13"
+    type=USER_START msg=audit(1790017193.396:7342): pid=10834 uid=1013 auid=1013 ses=33 subj=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_systemd,pam_unix acct="root" exe="/usr/bin/sudo" hostname=Bob addr=? terminal=/dev/pts/11 res=success'UID="student13" AUID="student13"
+If No, why?
+Recommendation: Burn off
+*****End of Report*****
+
+
+
+
+
+------------------------X
+=========================
+
+=========================
+T4: 
+=========================
+X-----------------------
+MC Report:
+
+
+
+
+
+NSDB Report:
+
+
+
+
+
+------------------------X
+=========================

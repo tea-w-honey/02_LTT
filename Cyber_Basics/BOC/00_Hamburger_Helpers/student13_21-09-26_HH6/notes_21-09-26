@@ -1,0 +1,292 @@
+Date:2026-09-21  
+Start time: 0900 
+End time: 1500
+
+------------------------
+SOM
+------------------------
+>T1: 10.10.0.1
+-> T2: 192.168.0.10
+--> T3: 192.168.0.23
+---> T4: 192.168.0.13
+----> T5: 192.168.0.12
+
+------------------------
+Creds: student13:password13
+------------------------
+
+=========================
+T1: 10.10.0.1::45788
+=========================
+ X-----------------------
+
+ssh -MS /tmp/t1.ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null student13@10.10.0.1 -p 45788
+
+initial connect / start vetting: 2026-09-21 13:30:25-- 
+vetting complete: 2026-09-21 13:30:25--
+
+Off target: 2026-09-21 15:13:13--
+
+
+------------------------X
+=========================
+
+=========================
+T2: 192.168.0.10::45214
+=========================
+X-----------------------
+
+ssh -S /tmp/t1.ssh dummy -O forward -L 13002:192.168.0.10:45214
+ssh -MS /tmp/t2.ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null student13@127.0.0.1 -p 13002
+
+
+Initial connect / start vetting: 2026-09-21 13:30:57--
+
+date:
+    Mon Sep 21 01:31:42 PM EDT 2026
+    Mon Sep 21 05:31:42 PM UTC 2026
+
+Linux Gene 7.0.0-28-generic #28~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Wed Jul  1 15:50:57 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
+
+User: 2026-09-21 13:35:19--
+    ---w---
+     13:34:07 up 5 days, 18:28, 10 users,  load average: 0.02, 0.01, 0.00
+    USER     TTY      FROM             LOGIN@   IDLE   JCPU   PCPU  WHAT
+    cinnamon tty7     -                Wed08    5days  2:12   0.05s lightdm --session-child 13 20
+
+    ---who---
+    NAME       LINE         TIME             IDLE          PID COMMENT  EXIT
+    cinnamon + tty7         2026-09-16 08:30  old         2375 (:0)
+    cinnamon + pts/1        2026-09-16 08:31 03:36        3211
+
+    0 S cinnamon    3017    2336  0  80   0 - 172459 -     Sep16 ?        00:00:03     /usr/libexec/gnome-terminal-server
+    0 S cinnamon    3065    3017  0  80   0 -  2818 -      Sep16 pts/0    00:00:00       bash
+    4 S root        3211    3065  0  80   0 -  5335 -      Sep16 pts/0    00:00:00         sudo su
+    1 S root        3212    3211  0  80   0 -  5335 -      Sep16 pts/1    00:00:00           sudo su
+    4 S root        3213    3212  0  80   0 -  3488 -      Sep16 pts/1    00:00:00             su
+    4 S root        3214    3213  0  80   0 -  2553 -      Sep16 pts/1    00:00:00               bash
+
+logging: 2026-09-21 13:37:15--
+    4 S syslog      5144       1  0  80   0 - 55635 -      Sep16 ?        00:00:00   /usr/sbin/rsyslogd -n -iNONE
+
+    udp        0      0 0.0.0.0:53313           0.0.0.0:*                           5144/rsyslog
+
+    -rw-r--r-- 1 root root 1213 Mar 21  2024 /etc/rsyslog.conf
+        module(load="imuxsock") # provides support for local system logging
+        module(load="imklog" permitnonkernelfacility="on")
+
+        $RepeatedMsgReduction on
+
+        $FileOwner syslog
+        $FileGroup adm
+        $FileCreateMode 0640
+        $DirCreateMode 0755
+        $Umask 0022
+        $PrivDropToUser syslog
+        $PrivDropToGroup syslog
+
+        $WorkDirectory /var/spool/rsyslog
+
+        $IncludeConfig /etc/rsyslog.d/*.conf
+
+    /etc/rsyslog.d:
+        -rw-r--r--   1 root root   314 May 16  2023 20-ufw.conf
+            # Log kernel generated UFW log messages to file
+            :msg,contains,"[UFW " /var/log/ufw.log
+
+        -rw-r--r--   1 root root  1124 Mar 21  2024 50-default.conf
+            # Default rules for rsyslog.
+            #
+            #  For more information see rsyslog.conf(5) and /etc/rsyslog.conf
+
+            #
+            # First some standard log files.  Log by facility.
+            #
+            auth,authpriv.*                 /var/log/auth.log
+            *.*;auth,authpriv.none          -/var/log/syslog
+            #cron.*                         /var/log/cron.log
+        
+        -rw-r--r--   1 root root    22 Sep 16 10:18 60-tunnel-forward.conf
+            *.* @192.168.0.99:514
+        -rw-r--r--   1 root root   242 May  5 11:47 postfix.conf
+            # Create an additional socket in postfix's chroot in order not to break
+            # mail logging when rsyslog is restarted.  If the directory is missing,
+            # rsyslog will silently skip creating the socket.
+            $AddUnixListenSocket /var/spool/postfix/dev/log
+
+changed loggs:
+    /var/log/auth.log
+    /var/log/syslog
+    /var/log/lastlog
+    /var/log/wtmp
+    /var/log/cups/access_log
+    /var/log/Xorg.0.log
+
+
+vetting complete: 2026-09-21 14:15:05--
+
+Actions: 2026-09-21 14:20:31--
+
+iptables -t nat -A PREROUTING -p tcp --dport 13013 -j DNAT --to-destination 192.168.0.23:45993
+
+exit vetting start: 
+
+exit vetting complete:
+
+Off target: 2026-09-21 15:13:13--
+
+
+------------------------X
+=========================
+
+=========================
+T3: 192.168.0.23::45933
+=========================
+X-----------------------
+
+iptables -t nat -A PREROUTING -p tcp --dport 13013 -j DNAT --to-destination 192.168.0.23:45993
+ssh -S /tmp/t1.ssh dummy -O forward -L 13003:192.168.0.10:13013
+ssh -MS /tmp/t3.ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null student13@127.0.0.1 -p 13003
+
+
+initial connection / start vetting: 2026-09-21 14:39:07--
+
+date:
+    Mon Sep 21 02:40:23 PM EDT 2026
+    Mon Sep 21 06:40:23 PM UTC 2026
+
+Linux Bob 5.14.0-722.el9.x86_64 #1 SMP PREEMPT_DYNAMIC Mon Jul 6 09:07:51 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+
+
+user: 2026-09-21 14:43:26--
+    ---w---
+     14:41:14 up  1:00, 13 users,  load average: 0.10, 0.08, 0.02
+    USER     TTY        LOGIN@   IDLE   JCPU   PCPU WHAT
+    centos   tty2      13:41    1:00m  0.09s  0.09s /usr/libexec/gnome-session-binary
+    centos   pts/1     13:53   11:22   0.34s  0.05s sudo su
+
+    ---who---
+    NAME       LINE         TIME             IDLE          PID COMMENT  EXIT
+    centos   + tty2         2026-09-21 13:41 01:00        2477 (local)
+    centos   + pts/1        2026-09-21 13:53 00:11        3891
+
+    wheel:x:10:centos
+    centos:x:1000:
+
+    0 S centos      3114    2455  0  80   0 - 175011 -     13:41 ?        00:00:02     /usr/libexec/gnome-terminal-server
+    0 S centos      3132    3114  0  80   0 - 56033 -      13:41 pts/0    00:00:00       bash
+    4 S root        3891    3132  0  80   0 - 60302 -      13:53 pts/0    00:00:00         sudo su
+    1 S root        3900    3891  0  80   0 - 60302 -      13:53 pts/1    00:00:00           sudo su
+    4 S root        3901    3900  0  80   0 - 59244 -      13:53 pts/1    00:00:00             su
+    4 S root        3904    3901  0  80   0 - 56032 -      13:53 pts/1    00:00:00               bash
+    0 S root        4954    3904  0  80   0 - 55459 -      14:29 pts/1    00:00:00                 watch sudo iptables -t nat -L
+
+
+logging: 2026-09-21 14:49:01--
+    4 S root         971       1  0  80   0 - 41340 -      13:40 ?        00:00:00   /usr/sbin/rsyslogd -n
+    
+    udp        0      0 0.0.0.0:41414           0.0.0.0:*                           971/rsyslogd
+
+    -rw-r--r--. 1 root root 3300 Aug  8 17:12 /etc/rsyslog.conf
+        global(workDirectory="/var/lib/rsyslog")
+        module(load="builtin:omfile" Template="RSYSLOG_TraditionalFileFormat")
+
+        module(load="imuxsock"    # provides support for local system logging (e.g. via logger command)
+               SysSock.Use="off") # Turn off message reception via local log socket; 
+                                  # local messages are retrieved through imjournal now.
+        module(load="imjournal"             # provides access to the systemd journal
+               UsePid="system" # PID nummber is retrieved as the ID of the process the journal entry originates from
+               FileCreateMode="0644" # Set the access permissions for the state file
+               StateFile="imjournal.state") # File to store the position in the journal
+
+        include(file="/etc/rsyslog.d/*.conf" mode="optional")
+
+        *.info;mail.none;authpriv.none;cron.none action(type="omfile" file="/var/log/messages")
+        authpriv.* action(type="omfile" file="/var/log/secure")
+        mail.* action(type="omfile" file="/var/log/maillog" sync="on")
+        cron.* action(type="omfile" file="/var/log/cron")
+        *.emerg action(type="omusrmsg" users="*")
+        uucp,news.crit action(type="omfile" file="/var/log/spooler")
+        local7.* action(type="omfile" file="/var/log/boot.log")
+
+    
+    /etc/rsyslog.d:
+        -rw-r--r--.   1 root root   22 Sep 16 09:23 60-tunnel-forward.conf
+            *.* @192.168.0.99:514
+
+
+
+security: 2026-09-21 14:55:33--
+    sestatus
+        SELinux status:                 enabled
+        SELinuxfs mount:                /sys/fs/selinux
+        SELinux root directory:         /etc/selinux
+        Loaded policy name:             targeted
+        Current mode:                   enforcing
+        Mode from config file:          enforcing
+        Policy MLS status:              enabled
+        Policy deny_unknown status:     allowed
+        Memory protection checking:     actual (secure)
+        Max kernel policy version:      33
+
+    date -r audit.log
+        Mon Sep 21 02:55:48 PM EDT 2026
+
+    
+process accounting: 2026-09-21 15:08:27--
+    sudo date -r /var/account/pacct
+        Sat Jul 18 10:42:32 PM EDT 2026
+
+    ls -latr /var/*acc*
+        total 4
+        -rw-------.  1 root root    0 Jul 18 22:42 pacct
+
+    sudo cat pacct
+        
+    !! File exists no information // suspect pacct not active
+
+Changed logs:
+    /var/log/btmp
+    /var/log/cron
+    /var/log/lastlog
+    /var/log/wtmp
+    /var/log/messages
+    /var/log/secure
+
+Off target: 2026-09-21 15:13:13--
+------------------------X
+=========================
+
+=========================
+T4: 192.168.0.13
+=========================
+X-----------------------
+
+
+
+
+
+
+
+
+
+
+------------------------X
+=========================
+
+=========================
+T5: 192.168.0.12
+=========================
+X-----------------------
+
+
+
+
+
+
+
+
+
+
+------------------------X
+=========================

@@ -1,0 +1,300 @@
+Date: 
+Start time: 0900 
+End time: 1500
+------------------------
+SOM
+------------------------
+>T1:  
+->T2: 
+-->T3: 
+--->T4: 
+------------------------
+Creds 
+------------------------
+=========================
+T1:  :: 
+OS:
+=========================
+X-----------------------
+ssh -MS /tmp/t1.ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null <user>@IP -p PORT 
+Touch Time/Vet Start:
+=========================
+X-----------------------
+Date:
+------------------------X
+=========================
+Vet Complete:
+Survey Start:
+Survey End:
+AOO: 
+=========================
+X-----------------------
+------------------------X
+=========================
+Logs Effected:
+=========================
+X-----------------------
+Linux:
+/var/log/syslog
+/var/log/messages
+/var/log/auth.log
+/var/log/secure
+/var/log/wtmp
+/var/log/lastlog
+!!Unusual
+Windows:
+Windows Security log
+------------------------X
+=========================
+Exit Vet Start:
+Exit Vet End:
+Disconnect:
+------------------------X
+=========================
+=========================
+T2:   :: 
+OS:  
+=========================
+X-----------------------
+ssh -S /tmp/t1.ssh dummy -O forward -L 13002:<ip>:<ssh port>
+ssh -MS /tmp/t2.ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null <user>@127.0.0.1 -p 13002
+Touch Time/Vet Start:
+=========================
+X-----------------------
+Date:
+------------------------X
+=========================
+Vet Complete:  
+Survey Start:
+Survey End:
+AOO: 
+=========================
+X-----------------------
+------------------------X
+=========================
+Logs Effected:
+=========================
+X-----------------------
+Linux:
+/var/log/syslog
+/var/log/messages
+/var/log/auth.log
+/var/log/secure
+/var/log/wtmp
+/var/log/lastlog
+!!Unusual
+Windows:
+Windows Security log
+------------------------X
+=========================
+Exit Vet Start:
+Exit Vet End:
+Disconnect:
+------------------------X
+=========================
+=========================
+T3:   :: 
+OS:    
+=========================
+X-----------------------
+ssh -S /tmp/t2.ssh dummy -O forward -L 13003:<ip>:<ssh port>
+ssh -MS /tmp/t3.ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null <user>@127.0.0.1 -p 13003
+Touch Time/Vet Start:
+=========================
+X-----------------------
+Date:
+------------------------X
+=========================
+Vet Complete:  
+Survey Start:
+Survey End:
+AOO: 
+=========================
+X-----------------------
+------------------------X
+=========================
+Logs Effected:
+=========================
+X-----------------------
+Linux:
+/var/log/syslog
+/var/log/messages
+/var/log/auth.log
+/var/log/secure
+/var/log/wtmp
+/var/log/lastlog
+!!Unusual
+Windows:
+Windows Security log
+------------------------X
+=========================
+Exit Vet Start:
+Exit Vet End:
+Disconnect:
+------------------------X
+=========================
+=========================
+T4:   :: 
+OS: 
+=========================
+X-----------------------
+ssh -S /tmp/t3.ssh dummy -O forward -L 13004:<ip>:<ssh port>
+ssh -MS /tmp/t4.ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null <user>@127.0.0.1 -p 13004
+Touch Time/Vet Start:
+=========================
+X-----------------------
+Date:
+------------------------X
+=========================
+Vet Complete:  
+Survey Start:
+Survey End:
+AOO: 
+=========================
+X-----------------------
+------------------------X
+=========================
+Logs Effected:
+=========================
+X-----------------------
+Linux:
+/var/log/syslog
+/var/log/messages
+/var/log/auth.log
+/var/log/secure
+/var/log/wtmp
+/var/log/lastlog
+!!Unusual
+Windows:
+Windows Security log
+------------------------X
+=========================
+Exit Vet Start:
+Exit Vet End:
+Disconnect:
+------------------------X
+=========================
+=========================
+T5:   :: 
+OS:   
+=========================
+X-----------------------
+ssh -S /tmp/t4.ssh dummy -O forward -L 13005:<ip>:<ssh port>
+ssh -MS /tmp/t5.ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null <user>@127.0.0.1 -p 13005
+Touch Time/Vet Start:
+=========================
+X-----------------------
+Date:
+------------------------X
+=========================
+Vet Complete:  
+Survey Start:
+Survey End:
+AOO: 
+=========================
+X-----------------------
+------------------------X
+=========================
+Logs Effected:
+=========================
+X-----------------------
+Linux:
+/var/log/syslog
+/var/log/messages
+/var/log/auth.log
+/var/log/secure
+/var/log/wtmp
+/var/log/lastlog
+!!Unusual
+Windows:
+Windows Security log
+------------------------X
+=========================
+Exit Vet Start:
+Exit Vet End:
+Disconnect:
+------------------------X
+=========================
+=========================
+T6:   :: 
+OS:  
+=========================
+X-----------------------
+ssh -S /tmp/t5.ssh dummy -O forward -L 13006:<ip>:<ssh port>
+ssh -MS /tmp/t6.ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null <user>@127.0.0.1 -p 13005
+Touch Time/Vet Start:
+=========================
+X-----------------------
+Date:
+------------------------X
+=========================
+Vet Complete:  
+Survey Start:
+Survey End:
+AOO: 
+=========================
+X-----------------------
+------------------------X
+=========================
+Logs Effected:
+=========================
+X-----------------------
+Linux:
+/var/log/syslog
+/var/log/messages
+/var/log/auth.log
+/var/log/secure
+/var/log/wtmp
+/var/log/lastlog
+!!Unusual
+Windows:
+Windows Security log
+------------------------X
+=========================
+Exit Vet Start:
+Exit Vet End:
+Disconnect:
+------------------------X
+=========================
+=========================
+T7:   :: 
+OS:    
+=========================
+X-----------------------
+ssh -S /tmp/t6.ssh dummy -O forward -L 13007:<ip>:<ssh port>
+ssh -MS /tmp/t7.ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null <user>@127.0.0.1 -p 13007
+Touch Time/Vet Start:
+=========================
+X-----------------------
+Date:
+------------------------X
+=========================
+Vet Complete:  
+Survey Start:
+Survey End:
+AOO: 
+=========================
+X-----------------------
+------------------------X
+=========================
+Logs Effected:
+=========================
+X-----------------------
+Linux:
+/var/log/syslog
+/var/log/messages
+/var/log/auth.log
+/var/log/secure
+/var/log/wtmp
+/var/log/lastlog
+!!Unusual
+Windows:
+Windows Security log
+------------------------X
+=========================
+Exit Vet Start:
+Exit Vet End:
+Disconnect:
+------------------------X
+=========================
+

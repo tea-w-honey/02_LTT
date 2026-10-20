@@ -1,0 +1,543 @@
+Date: 2026-09-29
+Start time: 0900 
+End time: 1500
+
+------------------------
+SOM
+------------------------
+> T1: 10.10.0.8
+-> T2: 10.145.117.11
+--> T3: 10.145.117.15
+---> T4: 192.168.117.104
+----> T5: 192.168.117.105
+----> T6: 192.168.117.106
+----> T7: 192.168.117.107
+------------------------
+Creds 
+------------------------
+student13 :: password13
+
+
+=========================
+T1: 10.10.0.8 :: 22011
+student13 :: password13
+=========================
+X-----------------------
+
+#ssh -MS /tmp/t1.ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null student13@10.10.0.8 -p 22011
+
+Touch Time: 2026-09-29 09:00:27--
+Vet Start: 2026-09-29 09:00:29--
+=========================
+X-----------------------
+
+date:
+    Tue Sep 29 09:01:33 AM EDT 2026
+    Tue Sep 29 01:01:33 PM UTC 2026
+
+Linux DryRuns-ext-rtr 5.14.0-722.el9.x86_64 #1 SMP PREEMPT_DYNAMIC Mon Jul 6 09:07:51 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+
+USER: 2026-09-29 09:02:46--
+    ---w---
+     09:02:30 up 4 days, 19:27, 13 users,  load average: 0.00, 0.00, 0.00
+    USER     TTY        LOGIN@   IDLE   JCPU   PCPU WHAT
+    centos   tty2      Thu13    4days  0.03s  0.03s /usr/libexec/gnome-session-binary
+    ---who---
+    NAME       LINE         TIME             IDLE          PID COMMENT  EXIT
+    centos   + tty2         2026-09-24 13:41  old         2552 (local)
+
+    wheel:x:10:centos
+    centos:x:1000:
+
+    0 S centos      4710    2528  0  80   0 - 192132 -     Sep24 ?        00:00:03     /usr/libexec/gnome-terminal-server
+    0 S centos      4728    4710  0  80   0 - 56195 -      Sep24 pts/0    00:00:00       bash
+    0 S centos     35046    4728  0  80   0 - 55596 -      08:51 pts/0    00:00:00         watch who -Ha
+
+Security: 2026-09-29 09:10:31--
+    5 S root         769       1  0  76  -4 - 23387 -      Sep24 ?        00:00:00   /sbin/auditd
+    4 S root         771     769  0  76  -4 -  1962 -      Sep24 ?        00:00:00     /usr/sbin/sedispatch
+
+    module-store = direct
+    expand-check=0
+    usepasswd=False
+    bzip-small=true
+    bzip-blocksize=5
+    ignoredirs=/root;/bin;/boot;/dev;/etc;/lib;/lib64;/proc;/run;/sbin;/sys;/tmp;/usr;/var
+    optimize-policy=true
+    [sefcontext_compile]
+    path = /usr/sbin/sefcontext_compile
+    args = -r $@
+    [end]
+
+    SELinux status:                 enabled
+    SELinuxfs mount:                /sys/fs/selinux
+    SELinux root directory:         /etc/selinux
+    Loaded policy name:             targeted
+    Current mode:                   enforcing
+    Mode from config file:          enforcing
+    Policy MLS status:              enabled
+    Policy deny_unknown status:     allowed
+    Memory protection checking:     actual (secure)
+    Max kernel policy version:      33
+
+
+log: 2026-09-29 09:11:08--
+    4 S root        4468       1  0  80   0 - 72658 -      Sep24 ?        00:00:23   /usr/sbin/rsyslogd -n
+
+    *.* @@10.49.1.4:514
+
+    
+------------------------X
+=========================
+Vet End: 2026-09-29 09:22:53--
+
+
+Logs Effected:
+=========================
+X-----------------------
+/var/log/messages
+/var/log/audit/audit.log
+/var/log/secure
+/var/log/wtmp
+/var/log/lastlog
+------------------------X
+=========================
+
+Exit Vet Start: 2026-09-29 12:57:50--
+Exit Vet End: 2026-09-29 12:58:52--
+Disconnect: 2026-09-29 12:59:00--
+
+------------------------X
+=========================
+
+=========================
+T2:10.145.117.11 :: 22012
+student13 :: password13
+=========================
+X-----------------------
+
+ssh -S /tmp/t1.ssh dummy -O forward -L 13002:10.145.117.11:22012
+ssh -MS /tmp/t2.ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null student13@127.0.0.1 -p 13002
+
+
+Touch Time:2026-09-29 09:25:30-- 
+Vet Start:2026-09-29 09:25:38--
+=========================
+X-----------------------
+
+date:
+    Tue Sep 29 09:26:31 AM EDT 2026
+    Tue Sep 29 01:26:31 PM UTC 2026
+
+Linux DryRuns-server1 5.14.0-722.el9.x86_64 #1 SMP PREEMPT_DYNAMIC Mon Jul 6 09:07:51 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+
+Log: 2026-09-29 09:28:05--
+    4 S root        4051       1  0  80   0 - 45447 -      Sep24 ?        00:00:13   /usr/sbin/rsyslogd -n
+
+    127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4
+    ::1         localhost localhost.localdomain localhost6 localhost6.localdomain6
+    10.49.1.4 upsidedown
+
+    -rw-r--r--. 1 root root 3.3K Aug  8 17:12 /etc/rsyslog.conf
+        include(file="/etc/rsyslog.d/*.conf" mode="optional")
+
+
+    /etc/rsyslog.d:
+    total 4.0K
+    -rw-r--r--. 1 root root 21 Sep 24 14:34 60-dryruns-forward.conf
+        *.* @@upsidedown:514
+
+    Sep 29 09:37:50 DryRuns-server1 rsyslogd[4051]: cannot connect to upsidedown:514 (took 0.00 seconds): Network is unreachable [v8.2604.0-1.el9 try https://www.rsyslog.com/e/2027 ]
+
+
+Security: 2026-09-29 09:29:26--
+    5 S root         769       1  0  76  -4 - 23398 -      Sep24 ?        00:00:00   /sbin/auditd
+    4 S root         771     769  0  76  -4 -  1962 -      Sep24 ?        00:00:00     /usr/sbin/sedispatch
+
+    module-store = direct
+    expand-check=0
+    usepasswd=False
+    bzip-small=true
+    bzip-blocksize=5
+    ignoredirs=/root;/bin;/boot;/dev;/etc;/lib;/lib64;/proc;/run;/sbin;/sys;/tmp;/usr;/var
+    optimize-policy=true
+    [sefcontext_compile]
+    path = /usr/sbin/sefcontext_compile
+    args = -r $@
+    [end]
+
+    SELinux status:                 enabled
+    SELinuxfs mount:                /sys/fs/selinux
+    SELinux root directory:         /etc/selinux
+    Loaded policy name:             targeted
+    Current mode:                   enforcing
+    Mode from config file:          enforcing
+    Policy MLS status:              enabled
+    Policy deny_unknown status:     allowed
+    Memory protection checking:     actual (secure)
+    Max kernel policy version:      33
+
+
+------------------------X
+=========================
+Vet End: 2026-09-29 09:40:31--
+
+
+Logs Effected:
+=========================
+X-----------------------
+/var/log/messages
+/var/log/audit/audit.log
+/var/log/secure
+/var/log/wtmp
+/var/log/lastlog
+------------------------X
+=========================
+
+Exit Vet Start: 2026-09-29 12:55:28--
+Exit Vet End: 2026-09-29 12:56:25--
+Disconnect:2026-09-29 12:56:38--
+
+------------------------X
+=========================
+
+=========================
+T3: 10.145.117.15 :: 22012
+student13 :: password13
+=========================
+X-----------------------
+10.145.117.15 // 192.168.117.98
+
+
+ssh -S /tmp/t2.ssh dummy -O forward -L 13003:10.145.117.15:22012
+ssh -MS /tmp/t3.ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null student13@127.0.0.1 -p 13003
+
+
+Touch Time:2026-09-29 09:43:01-- 
+Vet Start: 2026-09-29 09:43:12--
+=========================
+X-----------------------
+
+date:
+    Tue Sep 29 09:43:59 AM EDT 2026
+    Tue Sep 29 01:43:59 PM UTC 2026
+
+Linux DryRuns-int-rtr1 5.14.0-722.el9.x86_64 #1 SMP PREEMPT_DYNAMIC Mon Jul 6 09:07:51 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+
+USER: 2026-09-29 09:45:28--
+    ---w---
+     09:45:18 up 4 days, 20:09,  9 users,  load average: 0.04, 0.03, 0.00
+    USER     TTY        LOGIN@   IDLE   JCPU   PCPU WHAT
+    centos   tty2      Thu13    4days  0.04s  0.04s /usr/libexec/gnome-session-binary
+    centos   pts/1     Thu14   23:56m  0.07s  0.02s sudo su
+    ---who---
+    NAME       LINE         TIME             IDLE          PID COMMENT  EXIT
+    centos   + tty2         2026-09-24 13:43  old         2560 (local)
+    centos   + pts/1        2026-09-24 14:12 23:56        4095
+
+    wheel:x:10:centos
+    centos:x:1000:
+
+    0 S centos      3983    2537  0  80   0 - 193322 -     Sep24 ?        00:00:01     /usr/libexec/gnome-terminal-server
+    0 S centos      4001    3983  0  80   0 - 56033 -      Sep24 pts/0    00:00:00       bash
+    4 S root        4095    4001  0  80   0 - 60269 -      Sep24 pts/0    00:00:00         sudo su
+    1 S root        4097    4095  0  80   0 - 60269 -      Sep24 pts/1    00:00:00           sudo su
+    4 S root        4098    4097  0  80   0 - 59244 -      Sep24 pts/1    00:00:00             su
+    4 S root        4101    4098  0  80   0 - 56064 -      Sep24 pts/1    00:00:00               bash
+
+4 S root        3953    2537  0  80   0 -  3074 -      Sep24 ?        00:00:00     /usr/local/bin/centOS.rtr.updtr -nlvkp 41481
+file /usr/local/bin/centOS.rtr.updtr
+
+
+Log: 2026-09-29 09:49:27-- (No remote logging irrelavent)
+
+
+Security: 2026-09-29 09:49:55--
+    5 S root         770       1  0  76  -4 - 23395 -      Sep24 ?        00:00:00   /sbin/auditd
+    4 S root         772     770  0  76  -4 -  1929 -      Sep24 ?        00:00:00     /usr/sbin/sedispatch
+
+    module-store = direct
+    expand-check=0
+    usepasswd=False
+    bzip-small=true
+    bzip-blocksize=5
+    ignoredirs=/root;/bin;/boot;/dev;/etc;/lib;/lib64;/proc;/run;/sbin;/sys;/tmp;/usr;/var
+    optimize-policy=true
+    [sefcontext_compile]
+    path = /usr/sbin/sefcontext_compile
+    args = -r $@
+    [end]
+
+    SELinux status:                 enabled
+    SELinuxfs mount:                /sys/fs/selinux
+    SELinux root directory:         /etc/selinux
+    Loaded policy name:             targeted
+    Current mode:                   permissive
+    Mode from config file:          enforcing
+    Policy MLS status:              enabled
+    Policy deny_unknown status:     allowed
+    Memory protection checking:     actual (secure)
+    Max kernel policy version:      33
+
+
+Malware: 2026-09-29 09:54:16--
+    drwxr-xr-x.   3 root root   37 Sep 24 14:13 Ebury_Spyware
+
+    tree -a /Ebury_Spyware
+    /Ebury_Spyware
+    ├── artifacts
+    │   ├── Invaders
+    │   └── Password_Intercept
+    └── README
+
+    drwxr-xr-x. 2 root root   85 Sep 24 14:12 EBURY-TRAINING-SIM
+
+    tree -a /root/EBURY-TRAINING-SIM
+    /root/EBURY-TRAINING-SIM
+    ├── cleanup.sh
+    ├── Ebury_Spyware
+    ├── README.txt
+    └── SHA256SUMS.txt
+
+    md5sum /root/EBURY-TRAINING-SIM/Ebury_Spyware -> a6ce9dca43cd20e18cda4c003bddb420
+
+------------------------X
+=========================
+Vet End: 2026-09-29 10:10:40--
+
+AOO: 
+=========================
+X-----------------------
+ssh -S /tmp/t3.ssh dummy -O forward -D 9050
+
+for i in {104..107}; do pc nc -nvzw1 $net.$i $ports 2>&1 | grep -E 'succ|open' &; done
+    (UNKNOWN) [192.168.117.104] 22013 (?) open : Operation now in progress
+    (UNKNOWN) [192.168.117.107] 22013 (?) open : Operation now in progress
+    
+------------------------X
+=========================
+
+
+Logs Effected:
+=========================
+X-----------------------
+/var/log/btmp
+/var/log/messages
+/var/log/audit/audit.log
+/var/log/secure
+/var/log/wtmp
+/var/log/lastlog
+------------------------X
+=========================
+
+Exit Vet Start: 2026-09-29 12:53:23--
+Exit Vet End: 2026-09-29 12:54:30--
+Disconnect: 2026-09-29 12:54:37--
+
+------------------------X
+=========================
+
+=========================
+T4: 192.168.117.104 :: 22013 
+student13 :: password13
+=========================
+X-----------------------
+
+ssh -S /tmp/t3.ssh dummy -O forward -L 13004:192.168.117.104:22013
+#ssh -MS /tmp/t4.ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null student13@127.0.0.1 -p 13004
+
+
+Touch Time:2026-09-29 10:26:19-- 
+Vet Start:2026-09-29 10:26:23--
+=========================
+X-----------------------
+date: 
+    Tue Sep 29 02:27:11 PM UTC 2026
+    Tue Sep 29 02:27:11 PM UTC 2026
+
+Linux DryRuns-Target4 7.0.0-27-generic #27-Ubuntu SMP PREEMPT_DYNAMIC Thu Jun 18 19:13:49 UTC 2026 x86_64 GNU/Linux
+
+User: 2026-09-29 10:29:03--
+    ---w---
+     14:28:46 up 4 days, 20:53,  9 users,  load average: 0.00, 0.01, 0.00
+    USER     TTY      FROM             LOGIN@   IDLE   JCPU   PCPU  WHAT
+    ubuntu   tty2     -                Mon03   58:22   0.23s  0.16s sudo su
+    ubuntu   tty1     -                Fri16   35:13m  0.81s  0.79s sudo su
+
+    adm:x:4:syslog,ubuntu
+    cdrom:x:24:ubuntu
+    sudo:x:27:ubuntu
+    dip:x:30:ubuntu
+    plugdev:x:46:ubuntu
+    users:x:100:ubuntu
+    lxd:x:101:ubuntu
+    ubuntu:x:1000:
+
+    4 S root        7246       1  0  80   0 -  2191 -      Sep25 ?        00:00:00   login -- ubuntu
+    4 S ubuntu      7360    7246  0  80   0 -  2214 -      Sep25 tty1     00:00:00     -bash
+    4 S root        7418    7360  0  80   0 -  3163 -      Sep25 tty1     00:00:00       sudo su
+    1 S root        7421    7418  0  80   0 -  3163 -      Sep25 pts/0    00:00:00         sudo su
+    4 S root        7422    7421  0  80   0 -  2776 -      Sep25 pts/0    00:00:00           su
+    4 S root        7424    7422  0  80   0 -  2141 -      Sep25 pts/0    00:00:00             bash
+!!  0 T root       13236    7424  0  80   0 -  5095 -      Sep28 pts/0    00:00:00               python3 ./PyKeylogger 
+4 S root       13899       1  0  80   0 -  2191 -      Sep28 ?        00:00:00   login -- ubuntu
+    4 S ubuntu     13998   13899  0  80   0 -  2247 -      Sep28 tty2     00:00:00     -bash
+    4 S root       14226   13998  0  80   0 -  3112 -      Sep28 tty2     00:00:00       sudo su
+    1 S root       14228   14226  0  80   0 -  3112 -      Sep28 pts/1    00:00:00         sudo su
+    4 S root       14229   14228  0  80   0 -  2776 -      Sep28 pts/1    00:00:00           su
+    4 S root       14231   14229  0  80   0 -  1950 -      Sep28 pts/1    00:00:00             bash
+    4 S root       14237   14231  0  80   0 -  3077 -      Sep28 pts/1    00:00:00               sudo su root
+    1 S root       14239   14237  0  80   0 -  3077 -      Sep28 pts/2    00:00:00                 sudo su root
+    4 S root       14240   14239  0  80   0 -  2776 -      Sep28 pts/2    00:00:00                   su root
+    4 S root       14242   14240  0  80   0 -  1950 -      Sep28 pts/2    00:00:00                     bash
+
+
+Malware: 2026-09-29 10:37:30--
+    -rwxr-xr-x 1 root   root    551 Sep 28 02:56 .PyKeylogger
+
+    0 T root       13236    7424  0  80   0 -  5095 -      Sep28 pts/0    00:00:00               python3 ./PyKeylogger 
+        /root/.PyKeylogger: Python script, ASCII text executable
+
+        #!/usr/bin/env python3
+
+        from datetime import datetime
+        from pathlib import Path
+        import os
+
+        LOG_FILE = Path.home() / "training_keystrokes.log"
+        
+        print("Training keystroke simulator")
+        print(f"PID: {os.getpid()}")
+        print("Type into this program. Type :quit to exit.")
+
+        while True:
+            try:
+                line = input("training> ")
+            except (EOFError, KeyboardInterrupt):
+                break
+
+            if line == ":quit":
+                break
+
+            with LOG_FILE.open("a", encoding="utf-8") as f:
+                f.write(f"{datetime.now().isoformat()} pid={os.getpid()} input={line!r}\n")
+
+
+
+    sudo md5sum /root/.PyKeylogger
+
+
+Security: 2026-09-29 10:41:34--
+    drwxr-xr-x 3 ubuntu ubuntu 4.0K Feb 19  2018 rkhunter-1.4.6
+
+    sudo ls -lAtrhR --color=auto /root/rkhunter-1.4.6
+    sudo cat /root/rkhunter-1.4.6/files/README
+
+    sudo date -r /var/log/rkhunter.log
+
+process accounting: 2026-09-29 11:06:48--
+    ● acct.service - Kernel process accounting
+         Loaded: loaded (/usr/lib/systemd/system/acct.service; enabled; preset: enabled)
+         Active: active (exited) since Mon 2026-09-28 03:34:23 UTC; 1 day 11h ago
+     Invocation: a1e25df05b6c40efa2bb195f49c9fca1
+           Docs: man:accton(8)
+                 file:/usr/share/doc/acct/html/index.html
+       Main PID: 14418 (code=exited, status=0/SUCCESS)
+       Mem peak: 1.7M
+            CPU: 4ms
+    
+    -rw-r----- 1 root adm 660K Sep 29 15:09 pacct
+        /var/log/account/pacct: data
+    
+
+    
+
+------------------------X
+=========================
+Vet End: 2026-09-29 11:22:58--
+
+
+Survey Start: 2026-09-29 11:24:27--
+
+Survey End: 2026-09-29 11:32:58--
+
+collections:2026-09-29 11:49:06-- 
+    auth.log
+        Before hash: 2a3af01400cf9199054280235c49c0f5 
+        After hash:  9009199fee2c9a4b9fc252e888829160
+    .PyKeylogger
+        Before hash: 295cb106536f329815f14b01de1458e2
+        After hash:  295cb106536f329815f14b01de1458e2
+
+Logs Effected:
+=========================
+X-----------------------
+/var/log/syslog
+/var/log/auth.log
+/var/log/wtmp
+/var/log/lastlog
+/var/log/account/pacct
+/var/log/rkhunter.log
+/var/log/journal/b05c214769c24678ac87c2eccd2fac91/user-1013.journal
+/var/log/journal/b05c214769c24678ac87c2eccd2fac91/system.journal
+/var/log/kern.log
+------------------------X
+=========================
+
+Exit Vet Start: 2026-09-29 12:50:32--
+Exit Vet End: 2026-09-29 12:52:10--
+Disconnect: 2026-09-29 12:52:14--
+
+------------------------X
+=========================
+
+=========================
+✗T5: 192.168.117.105 :: 
+student13 :: password13
+=========================
+
+=========================
+✗T6: 192.168.117.106 :: 
+student13 :: password13
+=========================
+
+=========================
+T7: 192.168.117.107 :: 22013
+student13 :: password13
+=========================
+X-----------------------
+
+ssh -S /tmp/t4.ssh dummy -O forward -L 13007:192.168.117.107:22013
+ssh -MS /tmp/t7.ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null student13@127.0.0.1 -p 13007
+
+
+Touch Time: 2026-09-29 11:53:01--
+Vet Start: 2026-09-29 11:53:02--
+=========================
+X-----------------------
+
+date: 
+    Tue 09/29/2026 
+    11:54 AM
+
+OS Name:                   Microsoft Windows 10 Enterprise                                   
+OS Version:                10.0.19045 N/A Build 19045                                        
+OS Manufacturer:           Microsoft Corporation                                             
+OS Configuration:          Standalone Workstation 
+
+09/24/2026  01:40 PM             8,192 DumpStack.log.tmp
+09/29/2026  12:13 PM                 0 johnsonsCandy.txt
+09/29/2026  11:04 AM                70 candy.txt
+09/24/2026  01:37 PM                60 osname.txt
+
+
+
+User: 2026-09-29 11:55:52--
+     USERNAME              SESSIONNAME        ID  STATE   IDLE TIME  LOGON TIME
+     administrator         console             2  Active      none   9/29/2026 9:08 AM
+
+     66049  20260929105940.000000-240  TARGET7\Administrator
+
+    rvlkl.exe                     3916 Console                    2     22,776 K Unknown         TARGET7\Administrator                                   0:00:00 N/A
+    Microsoft.Photos.exe           548 Console                    2      1,328 K Unknown         TARGET7\Administrator                                   0:00:00 N/A
+    notepad.exe                   1300 Console                    2     21,264 K Unknown         TARGET7\Administrator                    
