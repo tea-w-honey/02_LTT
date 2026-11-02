@@ -41,24 +41,26 @@
         1. (3*8^2) + (2*8^1) + (1*8^0)
         2. (3*64) + (2*8) + (1*1)
         3. 192+16+1 = 201
-    - 321base8 to Binary
-        1. Create groups of Binary in sections of 3
-
-|4|2|1|4|2|1|4|2|1|
-|-|-|-|-|-|-|-|-|-|
-|0|1|1|0|1|0|0|0|1|
-        2. Convert to Standard Byte format (Any Extra numbers get added to their own new Byte)
-    - 7E to Decimal (simple path)
-        1. Convert Each Digit to it's Binary
-
-|8|4|2|1|8|4|2|1|
-|-|-|-|-|-|-|-|-|
-|0|1|1|1|1|1|1|0|
-        2. Treat as a Whole Byte
-
-|128|64|32|16|8|4|2|1|
-|-|-|-|-|-|-|-|-|
-|0|1|1|1|1|1|1|0|
+    - 321 base8 to Binary
+          1. Create groups of Binary in sections of 3
+             <table>
+               <tr><td>4</td><td>2</td><td>1</td><td>4</td><td>2</td><td>1</td><td>4</td><td>2</td><td>1</td></tr>
+               <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+             </table>
+          2. Convert to Standard Byte format (any extra numbers get added to their own new Byte)
+        - 7E to Decimal (simple path)
+          1. Convert each digit to its Binary
+             <table>
+               <tr><td>8</td><td>4</td><td>2</td><td>1</td><td>8</td><td>4</td><td>2</td><td>1</td></tr>
+               <tr><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+             </table>
+          2. Treat as a whole Byte
+             <table>
+               <tr><td>128</td><td>64</td><td>32</td><td>16</td><td>8</td><td>4</td><td>2</td><td>1</td></tr>
+               <tr><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+             </table>
+          3. Add 1'd bits together like with Binary conversion
+             - 0+64+32+16+8+4+2+0 == 126
         3. Add 1'd Bits together Like with Binary conversion
             - 0+64+32+16+8+4+2+0 == 126
 
