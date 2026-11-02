@@ -11,11 +11,11 @@
 **Table of Contents**
 
 1. [Numbers and Logic](#mod-1-numbers-and-logic)
-2. [Computer Architecture](#computer-arch)
-3. [Networking](#networking)
-4. [Windows](#windows)
-5. [Linux](#linux)
-6. [Programming and Commands](#programming-and-commands)
+2. [Computer Architecture](#mod-2-computer-arch)
+3. [Networking](#mod-3-networking)
+4. [Windows](#mod-4-windows)
+5. [Linux](#mod-5-linux)
+6. [Programming and Commands](#mod-6-programming-and-commands)
 ----
 
 ## Mod 1: Numbers and Logic
