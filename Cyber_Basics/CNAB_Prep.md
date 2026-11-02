@@ -51,12 +51,12 @@
         2. (3*64) + (2*8) + (1*1)
         3. 192+16+1 = 201
     - 321 base8 to Binary
-          1. Create groups of Binary in sections of 3
-             <table>
-               <tr><td>4</td><td>2</td><td>1</td><td>4</td><td>2</td><td>1</td><td>4</td><td>2</td><td>1</td></tr>
-               <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
-             </table>
-          2. Convert to Standard Byte format (any extra numbers get added to their own new Byte)
+        1. Create groups of Binary in sections of 3
+            <table>
+                <tr><td>4</td><td>2</td><td>1</td><td>4</td><td>2</td><td>1</td><td>4</td><td>2</td><td>1</td></tr>
+                <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+            </table>
+        2. Convert to Standard Byte format (any extra numbers get added to their own new Byte)
     - 7E to Decimal (simple path)
         1. Convert each digit to its Binary
          <table>
@@ -64,12 +64,12 @@
            <tr><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
          </table>
         2. Treat as a whole Byte
-         <table>
-           <tr><td>128</td><td>64</td><td>32</td><td>16</td><td>8</td><td>4</td><td>2</td><td>1</td></tr>
-           <tr><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
-         </table>
+          <table>
+            <tr><td>128</td><td>64</td><td>32</td><td>16</td><td>8</td><td>4</td><td>2</td><td>1</td></tr>
+            <tr><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+          </table>
         3. Add 1'd bits together like with Binary conversion
-         - 0+64+32+16+8+4+2+0 == 126
+          - 0+64+32+16+8+4+2+0 == 126
     3. Add 1'd Bits together Like with Binary conversion
         - 0+64+32+16+8+4+2+0 == 126
 
@@ -151,6 +151,86 @@ Examples:
 ## Mod 2: Computer Arch
 [Return to top](#top)
 
+*Not heavy on Arch*
+
+- Processors
+    - What is it?
+        - The brains
+        - Execute instructions from programs
+        - Handles Arithmetic operations, calculations, and data flow
+    - Types:
+        - RISC (Reduced Instruction Set Computing)
+            - Commonly used on mobile devices
+            - Smaller than CISC
+            - Uses simplicity for speed
+            - Runs cooler
+            - Subtypes:
+                - ARM (Advanced RISC Machine)
+                - SPARC (Scalable Processor Architecture)
+                    - Created by Sun Microsystems specifically for Solaris Servers (Obsolete version of unix)
+        - CISC (Complex Instruction Set Computing)
+            - More complex and used in Larger devices like PCs and servers
+                - Subtypes:
+                    - X86
+                        - 16-bit X86
+                            - 8086/8088, 80186/80188, 80286
+                        - 32-bit X86
+                            - I386/80386, I486/80486, I586/Pentium, I686/Pentium Pro
+                        - 64-bit X86
+                            - AMD K8, Intel 64
+    - Processor Cores
+        - Processor cores are responsible for executing instructions
+        - Multi-core processors are able to handle multiple instructions at once
+        - Processor Architecture Bit length
+            - When Discussing Processor Arch, Bit-length is mentioned
+            - May be: **8-bit**, **16-bit**, **32-bit**, and **64-bit**
+            - Indicates the size of instructions that processor can handle
+    - Processor Memory
+        - Cache
+        - Registers
+            - Smallest Storage on a processor
+            - Size of the Bit length
+            - Stores instructions for current use
+            - Two Types:
+                - **GPR** - General Purpose Registers - Used for a wide range of purposes
+                - **SPR** - Special Purpose Registers - Specific Purposes (program counter, instruction register, accumulator, etc.)
+    - Instructions
+        - Made up of **Assembly Code**
+        - Used to perform Arithmetic, Logic ops, data movement, and more
+        - Instructions are executed using the **Fetch-Decode-Execute Cycle (FDE Cycle)**
+    - Threads
+        - A series of instructions issued by a single program
+        - Single Threaded processes issue instructions one at a time
+        - Multi-Threaded processes can create and maintain multiple threads simultaneously
+    - Clock Cycles
+        - Used as a metric for processor operation
+        - Measured in **GHz**
+            - 3GHz clock speed -> Cycle completed in 0.33 Nanoseconds (or 3 billion Cycles per second)
+        - Every Cycle is 1 instruction
+- Storage and Memory
+    - RAM (Random Access Memory)
+        - **Volatile**
+        - All programs will need to store space in memory to store variables
+        - Virtual Memory Address that map to physical address
+            - Programs don't know how much exists
+        - Stack and Heap
+            - Stack Grows down in Memory (From highest Memory); Heap Grows up in memory (from lowest value)
+                - Stack has a finite amount of space.
+                - Each func in a program will temporarily use a part of the stack (Called a Stack Frame) and the program will return to the top of the Main() stack frame when the function is done.
+                - Is the 'Workspace' of your memory. Stuff that is needed for the current project is readily available, but limited in space.
+            - Heap
+                - Is the 'Storage Closet'. Things that can be referenced later.
+                - Built so that variables ask for what's needed dynamically
+        - Page File (Windows) and Swap File (Linux)
+            - A running process does not use RAM
+            - Data is only really in RAM if it's being used
+            - Memory is split into 'Pages' that are typically 4KB chunks
+            - Pages can span multiple processes
+            - Pages can be moved to storage when not actively being used, and then moved back to memory when needed again.
+    - Storage
+        - **Non-Volatile**
+    - Order of volatility
+        - 
 
 ----
 

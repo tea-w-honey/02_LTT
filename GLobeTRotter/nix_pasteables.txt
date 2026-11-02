@@ -1,0 +1,81 @@
+password passing: echo 'password13' | sudo -S ls -lAtrh /root
+date; date -u
+echo "T# Interface Info:";ip a || ifconfig -a
+uname -a && hostnamectl
+df
+echo '---w---'; w; echo '---who---'; who -Ha
+cat /etc/group | grep -P "(ubuntu|centos|cinnamon|vyatta)"
+ps -elfwwH | grep -Pv "\[.*\]" 
+which sshguard 
+sudo netstat -auntp || sudo ss -auntp
+ls -lAtrh /
+ls -lAtrh /tmp
+ls -lAtrh .
+ls -lAtrh ..
+sudo ls -lAtrh --color=auto /root
+sudo cat /root/.bash_history
+cat ~/.bash_history
+cat /etc/hosts
+ 
+dpkg -l | grep -Ei "security|audit|scan|protect|firewall|pacct|selinux|mal"
+cat /etc/selinux/semanage.conf | grep -Pv '^#|^$'
+sestatus || getenforce; systemctl status selinux
+sudo ls -lAtrh /var/spool/cron
+sudo tail -n 1000 /var/spool/cron/atjobs/.SEQ
+sudo ls -lAtrh /var/spool/cron/*
+ls -lAtrh /etc/*syslog*
+cat /etc/rsyslog.conf | grep -Pv "^#"
+cat /etc/rsyslog.d/* | grep -Pv "^#|^$"
+lsmod
+#sudo iptables -L #If lsmod shows iptables
+for user in $(cut -f1 -d: /etc/passwd); do echo "###### $user crontab is:"; sudo cat /var/spool/cron/{crontabs/$user,$user} 2>/dev/null | grep -v "^#\|^$"; done
+cat /etc/crontab
+ls -lAtrh /etc/cron.*
+for f in /etc/crontab /etc/cron.d/* /etc/cron.daily/* /etc/cron.hourly/* /etc/cron.weekly/* /etc/cron.monthly/*; do echo "=== $f ===" && (cat "$f" | grep -Pv "^#|^$")  2>/dev/null; done
+sudo lastcomm | head -n 10
+systemctl status pacct || systemctl status psacct || systemctl status acct
+ls -lAtrh /var/*acc*
+ls -lAtrh /var/*log*/
+sudo ls -lAtrh /var/log/*
+sudo tail -100 /var/log/secure
+sudo tail -100 /var/log/auth.log
+sudo tail -100 /var/log/audit/audit.log
+sudo date -r /var/log/audit/audit.log
+sudo tail -100 /var/log/messages
+sudo tail -100 /var/log/syslog
+sudo tail -100 /var/log/cron
+sudo find / \( -path /proc -prune -o -path /sys -prune \) -o -mmin -30 -type f -print0 | xargs -0 sudo ls -lAtrh | grep --color=auto " /var/log/"
+=== IPTables ===
+lsmod
+sudo iptables -t nat -L
+# configure prerouting
+sudo iptables -t nat -A PREROUTING -p tcp --dport 22813 -j DNAT --to-destination 192.169.117.202:22013
+        --dport = RHP
+        --to-destination = Next Target
+        22013 = Port to next target
+# configure postrouting
+# Don't worry about post
+ 
+sudo iptables -t nat -L
+# delete prerouting
+sudo iptables -t nat -D PREROUTING -p tcp --dport 13013 -j DNAT --to-destination 192.168.0.23:45993
+# delete Postrouting
+# Connection via sockets
+tc = target current
+tp = target previous
+tn = target next
+ssh -S /tmp/tp dummy -O forward -L <local high>:<Ip tc>:<Iptable port>
+ssh -MS /tmp/tn -o -o <username>@127.0.0.1 -p <local high>
+===End Ip Tables===
+=== Collections ===
+for i in "${files[@]}"; do ssh -S /tmp/t2.ssh d "md5sum $i" >> student13_30-09-26_DR03/T2_Collect/before_hash.txt; scp -o "ControlPath=/tmp/t2.ssh" student13@127.0.0.1:"$i"  ~/opstuff/ops/student13_30-09-26_DR03/T2_Collect ; done; sha256sum student13_30-09-26_DR03/T2_Collect/* >> student13_30-09-26_DR03/T2_Collect/after_hash.txt
+=== End Collections ===
+Before Disconnect:
+password passing: echo 'password13' | sudo -S ls -lAtrh /root
+    ls -lisa /tmp
+    ps -elfwwH
+    sudo netstat -lptn || sudo netstat -auntp || sudo ss -auntp
+    ls -lAtrh /var/log
+    w; who -Ha
+sudo find / \( -path /proc -prune -o -path /sys -prune \) -o -mmin -240 -type f -print0 | xargs -0 sudo ls -lAtrh | grep "/var/log/"
+exit
