@@ -10,7 +10,7 @@
 
 **Table of Contents**
 
-1. [Numbers and Logic](#numbers-and-logic)
+1. [Numbers and Logic](#mod-1-numbers-and-logic)
 2. [Computer Architecture](#computer-arch)
 3. [Networking](#networking)
 4. [Windows](#windows)
