@@ -111,15 +111,17 @@ Examples:
 
 ```
 1. AND (&) — 1 only where both bits are 1
-    1 1 0 0 1 0 1 0   (0xCA = 202)
-   \& 1 0 1 1 0 1 0 0   (0xB4 = 180)
+     1 1 0 0 1 0 1 0   (0xCA = 202)
+   & 1 0 1 1 0 1 0 0   (0xB4 = 180)
    -----------------
- 1 0 0 0 0 0 0 0   (0x80 = 128) 
+     1 0 0 0 0 0 0 0   (0x80 = 128)
+
 2. OR (|) — 1 where either bit is 1
      1 1 0 0 1 0 1 0   (0xCA = 202)
    | 1 0 1 1 0 1 0 0   (0xB4 = 180)
    -----------------
      1 1 1 1 1 1 1 0   (0xFE = 254)
+
 3. XOR (^) — 1 only where the bits differ
      1 1 0 0 1 0 1 0   (0xCA = 202)
    ^ 1 0 1 1 0 1 0 0   (0xB4 = 180)
@@ -131,6 +133,10 @@ Examples:
 - Log Puzzles Designed to test ability to logically solve problems
 - Puzzles consist of a 3x3 grid
 - Solved Left to Right, Top to Bottom
+    - Typically contains some variation of Circles, Rectangles, Arrows, and Triangles. Of Sizes Small, Medium, and Large. Rotated Some ammount with different line weights or styles
+- Can be helpful to think of certain tables with Boolean operators or through Mathmatic operations.
+- Have approx 1 min per question (attempt to solve in 30secs), Solve just enough to get the answer
+
 ----
 
 ## Mod 2: Computer Arch
