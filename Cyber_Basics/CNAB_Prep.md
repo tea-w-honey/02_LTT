@@ -107,27 +107,24 @@
 | Left shift  | `<<`     | Shifts bits left, filling with 0 (each shift ×2)                     |
 | Right shift | `>>`     | Shifts bits right (each shift ÷2, dropping low bits)                 |
 
-- Examples:
-    1. AND (&) — 1 only where both bits are 1
+Examples:
+
 ```
-        1 1 0 0 1 0 1 0   (0xCA = 202)
-       \& 1 0 1 1 0 1 0 0   (0xB4 = 180)
-       -----------------
-     1 0 0 0 0 0 0 0   (0x80 = 128) 
-```
-    2. OR (|) — 1 where either bit is 1
-```
-         1 1 0 0 1 0 1 0   (0xCA = 202)
-       | 1 0 1 1 0 1 0 0   (0xB4 = 180)
-       -----------------
-         1 1 1 1 1 1 1 0   (0xFE = 254)
-```
-    3. XOR (^) — 1 only where the bits differ
-```
-         1 1 0 0 1 0 1 0   (0xCA = 202)
-       ^ 1 0 1 1 0 1 0 0   (0xB4 = 180)
-       -----------------
-         0 1 1 1 1 1 1 0   (0x7E = 126)
+1. AND (&) — 1 only where both bits are 1
+    1 1 0 0 1 0 1 0   (0xCA = 202)
+   \& 1 0 1 1 0 1 0 0   (0xB4 = 180)
+   -----------------
+ 1 0 0 0 0 0 0 0   (0x80 = 128) 
+2. OR (|) — 1 where either bit is 1
+     1 1 0 0 1 0 1 0   (0xCA = 202)
+   | 1 0 1 1 0 1 0 0   (0xB4 = 180)
+   -----------------
+     1 1 1 1 1 1 1 0   (0xFE = 254)
+3. XOR (^) — 1 only where the bits differ
+     1 1 0 0 1 0 1 0   (0xCA = 202)
+   ^ 1 0 1 1 0 1 0 0   (0xB4 = 180)
+   -----------------
+     0 1 1 1 1 1 1 0   (0x7E = 126)
 ```
 
 ### Raven Matricies
