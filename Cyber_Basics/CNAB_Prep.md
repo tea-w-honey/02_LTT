@@ -94,6 +94,7 @@
 
 ### Boolean Logic
 - Operates off the principle of 1 == True and 0 == False
+
 | Operator | Symbol(s)   | What It Does                                                          |
 |----------|-------------|----------------------------------------------------------------------|
 | AND      | `&&` `&`    | True only if **both** inputs are true (1 only if both bits are 1)     |
@@ -109,9 +110,9 @@
 - Examples:
     1. AND (&) — 1 only where both bits are 1
 
-     1 1 0 0 1 0 1 0   (0xCA = 202)
-   & 1 0 1 1 0 1 0 0   (0xB4 = 180)
-   -----------------
+         1 1 0 0 1 0 1 0   (0xCA = 202)
+       \& 1 0 1 1 0 1 0 0   (0xB4 = 180)
+       -----------------
      1 0 0 0 0 0 0 0   (0x80 = 128)
 
     2. OR (|) — 1 where either bit is 1
@@ -127,6 +128,7 @@
        ^ 1 0 1 1 0 1 0 0   (0xB4 = 180)
        -----------------
          0 1 1 1 1 1 1 0   (0x7E = 126)
+
 ### Raven Matricies
 - Log Puzzles Designed to test ability to logically solve problems
 - Puzzles consist of a 3x3 grid
