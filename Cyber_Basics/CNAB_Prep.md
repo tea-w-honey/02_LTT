@@ -8,7 +8,8 @@
 - Number conversions, TCP Handshake, ETC.
 - No Boot, No OSI, No Routing topology or Routing protocol, Low focus on Ports
 
-** Table of Contents **  
+**Table of Contents**
+
 1. [Numbers and Logic](#numbers-and-logic)
 2. [Computer Architecture](#computer-arch)
 3. [Networking](#networking)
