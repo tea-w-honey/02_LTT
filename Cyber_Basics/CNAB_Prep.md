@@ -42,17 +42,17 @@
         2. (3*64) + (2*8) + (1*1)
         3. 192+16+1 = 201
     - 321base8 to Binary
-        1. Create groups of Binary in sections of 3
+        1. Create groups of Binary in sections of 3  
 |4|2|1|4|2|1|4|2|1|
 |-|-|-|-|-|-|-|-|-|
 |0|1|1|0|1|0|0|0|1|
         2. Convert to Standard Byte format (Any Extra numbers get added to their own new Byte)
     - 7E to Decimal (simple path)
-        1. Convert Each Digit to it's Binary
+        1. Convert Each Digit to it's Binary  
 |8|4|2|1|8|4|2|1|
 |-|-|-|-|-|-|-|-|
 |0|1|1|1|1|1|1|0|
-        2. Treat as a Whole Byte
+        2. Treat as a Whole Byte  
 |128|64|32|16|8|4|2|1|
 |-|-|-|-|-|-|-|-|
 |0|1|1|1|1|1|1|0|
