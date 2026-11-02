@@ -65,10 +65,72 @@
         - 0+64+32+16+8+4+2+0 == 126
 
 ### Data Unit Sizes
+**Decimal (SI) Units - Powers of 1000**  
+| Unit           | Value in Bytes    |
+|----------------|-------------------|
+| Byte (B)       | 1                 |
+| Kilobyte (KB)  | 1,000             |
+| Megabyte (MB)  | 1,000,000         |
+| Gigabyte (GB)  | 1,000,000,000     |
+| Terabyte (TB)  | 1,000,000,000,000 |
+| Petabyte (PB)  | 1,000,000,000,000,000 |
+
+**Binary (IEC) Units - Powers of 1024**  
+| Unit            | Value in Bytes    |
+|-----------------|-------------------|
+| Byte (B)        | 1                 |
+| Kibibyte (KiB)  | 1,024             |
+| Mebibyte (MiB)  | 1,048,576         |
+| Gibibyte (GiB)  | 1,073,741,824     |
+| Tebibyte (TiB)  | 1,099,511,627,776 |
+
+**Decimal (SI) bits - Powers of 1000**  
+| Unit         | Value in Bits |
+|--------------|---------------|
+| Bit (b)      | 1             |
+| Kilobit (Kb) | 1,000         |
+| Megabit (Mb) | 1,000,000     |
+| Gigabit (Gb) | 1,000,000,000 |
 
 ### Boolean Logic
-### Raven Matricies
+- Operates off the principle of 1 == True and 0 == False
+| Operator | Symbol(s)   | What It Does                                                          |
+|----------|-------------|----------------------------------------------------------------------|
+| AND      | `&&` `&`    | True only if **both** inputs are true (1 only if both bits are 1)     |
+| OR       | `\|\|` `\|` | True if **at least one** input is true (1 if either bit is 1)         |
+| NOT      | `!` `~`     | Inverts the input (0→1, 1→0)                                          |
+| XOR      | `^`         | True if inputs **differ** (1 if exactly one bit is 1)                 |
+| NAND     | —           | NOT AND — false only if both inputs are true                         |
+| NOR      | —           | NOT OR — true only if both inputs are false                         |
+| XNOR     | —           | NOT XOR — true if inputs are the **same**                           |
+| Left shift  | `<<`     | Shifts bits left, filling with 0 (each shift ×2)                     |
+| Right shift | `>>`     | Shifts bits right (each shift ÷2, dropping low bits)                 |
 
+- Examples:
+    1. AND (&) — 1 only where both bits are 1
+
+     1 1 0 0 1 0 1 0   (0xCA = 202)
+   & 1 0 1 1 0 1 0 0   (0xB4 = 180)
+   -----------------
+     1 0 0 0 0 0 0 0   (0x80 = 128)
+
+    2. OR (|) — 1 where either bit is 1
+
+         1 1 0 0 1 0 1 0   (0xCA = 202)
+       | 1 0 1 1 0 1 0 0   (0xB4 = 180)
+       -----------------
+         1 1 1 1 1 1 1 0   (0xFE = 254)
+
+    3. XOR (^) — 1 only where the bits differ
+
+         1 1 0 0 1 0 1 0   (0xCA = 202)
+       ^ 1 0 1 1 0 1 0 0   (0xB4 = 180)
+       -----------------
+         0 1 1 1 1 1 1 0   (0x7E = 126)
+### Raven Matricies
+- Log Puzzles Designed to test ability to logically solve problems
+- Puzzles consist of a 3x3 grid
+- Solved Left to Right, Top to Bottom
 ----
 
 ## Mod 2: Computer Arch
