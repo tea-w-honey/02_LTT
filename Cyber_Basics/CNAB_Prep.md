@@ -48,21 +48,21 @@
                <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
              </table>
           2. Convert to Standard Byte format (any extra numbers get added to their own new Byte)
-        - 7E to Decimal (simple path)
-          1. Convert each digit to its Binary
-             <table>
-               <tr><td>8</td><td>4</td><td>2</td><td>1</td><td>8</td><td>4</td><td>2</td><td>1</td></tr>
-               <tr><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
-             </table>
-          2. Treat as a whole Byte
-             <table>
-               <tr><td>128</td><td>64</td><td>32</td><td>16</td><td>8</td><td>4</td><td>2</td><td>1</td></tr>
-               <tr><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
-             </table>
-          3. Add 1'd bits together like with Binary conversion
-             - 0+64+32+16+8+4+2+0 == 126
-        3. Add 1'd Bits together Like with Binary conversion
-            - 0+64+32+16+8+4+2+0 == 126
+    - 7E to Decimal (simple path)
+        1. Convert each digit to its Binary
+         <table>
+           <tr><td>8</td><td>4</td><td>2</td><td>1</td><td>8</td><td>4</td><td>2</td><td>1</td></tr>
+           <tr><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+         </table>
+        2. Treat as a whole Byte
+         <table>
+           <tr><td>128</td><td>64</td><td>32</td><td>16</td><td>8</td><td>4</td><td>2</td><td>1</td></tr>
+           <tr><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+         </table>
+        3. Add 1'd bits together like with Binary conversion
+         - 0+64+32+16+8+4+2+0 == 126
+    3. Add 1'd Bits together Like with Binary conversion
+        - 0+64+32+16+8+4+2+0 == 126
 
 ### Data Unit Sizes
 
