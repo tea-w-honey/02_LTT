@@ -304,7 +304,71 @@ Examples:
             - Protocols: None*
             - Devices: Hubs and Repeaters
 - Network Protocols
+    - The Standards that govern how apps and systems communicate
+    - *Ensure familiarization with names, acronyms, ports, and purpose of common protocols*
+    - Layer 5-7 Protocols
+        - Protocols at these layers use Logical Ports to ensure data goes to the correct application
+        - Protocols Map to Applications **BUT** are not applications themselves (think HTTPS to Firefox or Chrome)
+    - DHCP (Dynamic Host Configuration Protocol)
+        - UDP 67 for Server; UDP 68 for Client
+        - Dynamic Assignment of IP address to systems
+        - Assigns Using **DORA** (Discover, Offer, Request, Acknowlede) process
+            - *APIPA* (Automatic Private IP Addressing)
+                - 169.254.0.0/16
+                - Used to allow a computer to only communicate with the DHCP server
+    - NetBIOS
+        - Windows Networking Suite
+        - Consists of 3 Services
+            - Name Service 137 UDP
+            - Datagram Service 138 UDP (simplex service)
+            - Session Service 139 TCP (Duplex service)
+    - SMB
+        - 445
+        - Used to share Files between systems (windows shares)
+        - Legacy SMB ran over NetBIOS
+        - **SAMBA** provides Linux systems with SMB resources
+    - Email Protocols
+        - SMTP (Simple Mail Transfer Protocol) 25 (Email Server -> Email Server)
+        - POP3 (Post office Protocol) 110
+        - IMAP/S (Internet Mail Access Protocol) 143/993
+    - DNS (Domain Name Service)
+        - UDP 53 (Queries) / TCP 53 (Zone Transfers)
+        - Provides Name Resolution for IP addresses
+        - Follows a set hierarchy for Queries. (Local hosts file -> DNS Server -> TLD -> ETC)
+        - Subject to redirection, MitM attacks, and Tunneling
+            - Record Types
+                - A: Address Record -> Maps to IPv4
+                - AAAA: IPv6 Address Record -> Maps to IPv6
+                - CNAME: Canonical Name -> Alias that points one name to another
+                - MX: Mail Exchange -> ID's a mail server
+                - NS: Name Server -> Identifies Servers
+                - PTR: Pointer Record -> Reverse DNS Lookup (IP to Hostname)
+                - TXT: Text Record -> Used for SPF, DKIM, DMARC
+    - LDAP (Lightweight Directory Access Protocol)
+        - Used to Communicate with Windows AD
+        - Common Enumeration Vector
+        - TCP/UDP 389 and TCP 636 (secure)
+    - SSH
+        - TCP 22
+        - Secure Remote Command line Tool
+    - Telnet
+        - TCP 23
+        - Depricated Remote Commandline Tool for Windows
+        - Plaintext
+    - FTP/TFTP
+        - FTP: TCP 20 (Data) and TCP 21 (Control)
+        - TFTP: UDP 69
+        - File Transfer
+        - Plaintext
+    - HTTP/HTTPS (Hypertext Transfer Protocol)
+        - 80 (HTTP) and 443 (HTTPS)
+            - 8080 (HTTP Proxy) and 1443 (Alternate)
+        - HTTP is plaintext
+        - HTTPS uses TLS/SSL
+        - Open HTTP/S port might indicate a webserver
+- Layer 4 Protocols
     - 
+
 ----
 
 ## Mod 4: Windows
