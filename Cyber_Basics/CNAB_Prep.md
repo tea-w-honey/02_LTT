@@ -187,6 +187,9 @@ Examples:
             - Indicates the size of instructions that processor can handle
     - Processor Memory
         - Cache
+            - L1, L2, and L3 Caches
+            - Used to hold copies of data needed by the processor
+            - Only available for a short time
         - Registers
             - Smallest Storage on a processor
             - Size of the Bit length
@@ -213,6 +216,7 @@ Examples:
         - All programs will need to store space in memory to store variables
         - Virtual Memory Address that map to physical address
             - Programs don't know how much exists
+        - 32-bit processors can only have 4GB of RAM
         - Stack and Heap
             - Stack Grows down in Memory (From highest Memory); Heap Grows up in memory (from lowest value)
                 - Stack has a finite amount of space.
@@ -222,7 +226,7 @@ Examples:
                 - Is the 'Storage Closet'. Things that can be referenced later.
                 - Built so that variables ask for what's needed dynamically
         - Page File (Windows) and Swap File (Linux)
-            - A running process does not use RAM
+            - A running process does not use RAM48
             - Data is only really in RAM if it's being used
             - Memory is split into 'Pages' that are typically 4KB chunks
             - Pages can span multiple processes
@@ -230,7 +234,70 @@ Examples:
     - Storage
         - **Non-Volatile**
     - Order of volatility
-        - 
+        - Computer forensics
+        - More volatile data is typically:
+            - Faster
+            - Smaller
+            - Closer to the processor
+        - Volitile Data requires power in the system.
+        - The Order:
+            - Registers
+            - Cache
+            - Primary Memory
+                - RAM
+                - ROM (Read Only Memory): Holds Firmware (4-8MB), Uses a local battery
+            - Storage (Secondary Memory)
+                - HDD
+                - SSD
+            - External Memory
+                - Thumb drives
+                - External HDDs/SSDs
+    - Physical VS Logical
+        - Test Theory: 1 Corrector, 3 distractors
+        - Physical Disk:
+            - Platter (top and bottom accessible)
+            - Tracks
+            - Sectors (~4KB of data)
+        - Partitions
+            - Logical storage struct
+        - Logical Models
+            - TCP/IP and OSI Model
+                - Used for Protocol/Application Development and Troubleshooting.
+                - OSI was created after the internet and not every element fits perfectly into each layer.
+                - The OSI Layers:
+                    - **Layer 7: Application**
+                        - Provide Network Services to the end user
+                        - PDU: **DATA**
+                        - Protocols: HTTP, FTP, SMTP
+                    - **Layer 6: Presentation**
+                        - Service Translation, Encryption, Compression
+                        - PDU: **DATA**
+                        - Protocols: Host Based Encryption, File Formats (jpeg, gif, png)
+                    - **Layer 5: Session**
+                        - Establish, Manage, and Terminate Communication Sessions (Simplex, Half-Duplex, Full-Duplex)
+                        - PDU: **DATA**
+                        - Protocols: NetBIOS, SMB, RPC
+                    - **Layer 4: Transport**
+                        - Data Segmentation, Error Control, Flow Control
+                        - PDU: **SEGMENT**
+                        - Protocols: TCP and UDP
+                    - **Layer 3: Network**
+                        - Route Packets to their Destination
+                        - PDU: **PACKET**
+                        - Protocols: IP, ICMP, Routing Protocols (OSPF, RIP, IGRP)
+                        - Devices: Routers and Smart Switches (Layer 3 Switch)
+                    - **Layer 2: Data Link**
+                        - Handles the Conversion from digit data to physical Data.
+                            - Two sub Layers: **Logical Link Control** (LLC) and **Media Access Control** (MAC)
+                                - MAC Address: 48-Bit address containing 24-Bits for the OUI and 24-Bits for the NIC ID
+                        - PDU: **FRAME**
+                        - Protocols: Ethernet, 802.11, Bluetooth, Fiber
+                        - Devices: Switch and NIC (Network Interface Card)
+                    - Layer 1: Physical
+                        - Handles the Physical transmission of data
+                        - PDU: **BITS**
+                        - Protocols: None*
+                        - Devices: Hubs and Repeaters
 
 ----
 
