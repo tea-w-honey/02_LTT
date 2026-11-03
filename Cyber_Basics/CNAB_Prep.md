@@ -367,7 +367,87 @@ Examples:
         - HTTPS uses TLS/SSL
         - Open HTTP/S port might indicate a webserver
 - Layer 4 Protocols
-    - 
+    - TCP
+        - Connection Oriented
+        - Monitor for errors and connection
+        - Flags:
+            - Fin: Communication finished
+            - Syn: Sync both machines
+            - RST: Reset the communication
+            - PSH: Data is being transmitted
+            - ACK: Ack reciept of message
+            - URG: Urgent Message
+            - Flow Control ECI flag:
+                - ECN: Explicit Congestion Notification
+                - ECE: Explicit Congestion Echo
+                - CWR: Congestion Widnow Reduced
+        - Connection States:
+            - Listen
+            - Syn-Sent / Syn-Received
+            - Established
+            - Fin-Wait-1 / Fin-wait-2 / Last-ack
+            - Closed / Close-Wait / Closing
+            - Time-wait
+        - TCP SEQ and ACK numbers
+            - SEQ: Amount of Data Sent
+            - ACK: Amount of Data Recieved
+    - UDP
+        - Connectionless
+        - Does not monitor flow or errors
+        - 'Fire and Forget'
+    - Google protocol: UDP with 3 way handshake
+- Layer 3 Protocols
+    - ICMP
+        - Diagnostic and Error reporting
+        - Network Recon
+        - Tracert/ping
+        - Firewalls Block ICMP
+        - Error Messages
+            - Type 3
+                0. Network Unreachable
+                1. Host Unnreachable
+                2. Protocol Unreachable
+                3. Port Unreachable
+                4. Fragmentation Needed & DF set
+        - Tracert
+            - Measure hop count between devices
+            - Send a Packet with a TTL of 1
+                - First router responds with ICMP Time Exceeded
+                - Repeat increasing the TTL
+- Layer 3
+    - IPv4 (4 8-Bit octets)
+        - CIDR subnet
+            - Says how many bits are dedicated to the network
+        - Classes
+            - Class A: 0 - 127 (/8)
+            - Class B: 128 - 191 (/16)
+            - Class C: 192 - 223 (/24)
+            - Class D: 224 - 239
+            - Class E: 240 - 255
+        - Private Ranges
+            - Class A: 10.0.0.0/8
+            - Class B: 172.16.0.0/12
+            - Class C: 192.168.0.0/16
+            - APIPA: 169.254.0.0/16
+            - LO: 127.0.0.0/24
+        - NAT and PAT
+            - Used to MAP Private IPs to Public
+            - NAT: ONE-to-ONE
+            - PAT: Many-to-One (pairs by port)
+- Layer 2
+    - ARP
+        - Standard ARP
+            - Resolve IP to MAC
+        - Reverse ARP
+            - MAC to IPs
+            - Obsolete (Not routable only returned IP)
+        - Gratuitous ARP
+            - Unsolicited ARP Response
+- CISCO ACLS
+    - Used to Filter Traffic at Layer 3*
+    - Works on a First-Match Basis
+    - Work Through ACLs Just Like a router (Top to Bottom)
+
 
 ----
 
