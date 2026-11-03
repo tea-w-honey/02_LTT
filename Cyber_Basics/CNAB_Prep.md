@@ -260,50 +260,51 @@ Examples:
             - Sectors (~4KB of data)
         - Partitions
             - Logical storage struct
-        - Logical Models
-            - TCP/IP and OSI Model
-                - Used for Protocol/Application Development and Troubleshooting.
-                - OSI was created after the internet and not every element fits perfectly into each layer.
-                - The OSI Layers:
-                    - **Layer 7: Application**
-                        - Provide Network Services to the end user
-                        - PDU: **DATA**
-                        - Protocols: HTTP, FTP, SMTP
-                    - **Layer 6: Presentation**
-                        - Service Translation, Encryption, Compression
-                        - PDU: **DATA**
-                        - Protocols: Host Based Encryption, File Formats (jpeg, gif, png)
-                    - **Layer 5: Session**
-                        - Establish, Manage, and Terminate Communication Sessions (Simplex, Half-Duplex, Full-Duplex)
-                        - PDU: **DATA**
-                        - Protocols: NetBIOS, SMB, RPC
-                    - **Layer 4: Transport**
-                        - Data Segmentation, Error Control, Flow Control
-                        - PDU: **SEGMENT**
-                        - Protocols: TCP and UDP
-                    - **Layer 3: Network**
-                        - Route Packets to their Destination
-                        - PDU: **PACKET**
-                        - Protocols: IP, ICMP, Routing Protocols (OSPF, RIP, IGRP)
-                        - Devices: Routers and Smart Switches (Layer 3 Switch)
-                    - **Layer 2: Data Link**
-                        - Handles the Conversion from digit data to physical Data.
-                            - Two sub Layers: **Logical Link Control** (LLC) and **Media Access Control** (MAC)
-                                - MAC Address: 48-Bit address containing 24-Bits for the OUI and 24-Bits for the NIC ID
-                        - PDU: **FRAME**
-                        - Protocols: Ethernet, 802.11, Bluetooth, Fiber
-                        - Devices: Switch and NIC (Network Interface Card)
-                    - Layer 1: Physical
-                        - Handles the Physical transmission of data
-                        - PDU: **BITS**
-                        - Protocols: None*
-                        - Devices: Hubs and Repeaters
 
 ----
 
 ## Mod 3: Networking
 [Return to top](#top)
 
+- TCP/IP and OSI Model
+    - Used for Protocol/Application Development and Troubleshooting.
+    - OSI was created after the internet and not every element fits perfectly into each layer.
+    - The OSI Layers:
+        - **Layer 7: Application**
+            - Provide Network Services to the end user
+            - PDU: **DATA**
+            - Protocols: HTTP, FTP, SMTP
+        - **Layer 6: Presentation**
+            - Service Translation, Encryption, Compression
+            - PDU: **DATA**
+            - Protocols: Host Based Encryption, File Formats (jpeg, gif, png)
+        - **Layer 5: Session**
+            - Establish, Manage, and Terminate Communication Sessions (Simplex, Half-Duplex, Full-Duplex)
+            - PDU: **DATA**
+            - Protocols: NetBIOS, SMB, RPC
+        - **Layer 4: Transport**
+            - Data Segmentation, Error Control, Flow Control
+            - PDU: **SEGMENT**
+            - Protocols: TCP and UDP
+        - **Layer 3: Network**
+            - Route Packets to their Destination
+            - PDU: **PACKET**
+            - Protocols: IP, ICMP, Routing Protocols (OSPF, RIP, IGRP)
+            - Devices: Routers and Smart Switches (Layer 3 Switch)
+        - **Layer 2: Data Link**
+            - Handles the Conversion from digit data to physical Data.
+                - Two sub Layers: **Logical Link Control** (LLC) and **Media Access Control** (MAC)
+                    - MAC Address: 48-Bit address containing 24-Bits for the OUI and 24-Bits for the NIC ID
+            - PDU: **FRAME**
+            - Protocols: Ethernet, 802.11, Bluetooth, Fiber
+            - Devices: Switch and NIC (Network Interface Card)
+        - Layer 1: Physical
+            - Handles the Physical transmission of data
+            - PDU: **BITS**
+            - Protocols: None*
+            - Devices: Hubs and Repeaters
+- Network Protocols
+    - 
 ----
 
 ## Mod 4: Windows
