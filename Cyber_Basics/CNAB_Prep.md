@@ -453,6 +453,69 @@ Examples:
 
 ## Mod 4: Windows
 [Return to top](#top)
+- Object oriented OS
+- Designed to work in a Domain Env with Domain Services (LDAP, Kerberos, ETC)
+- Differentiates Between Server and Workstation OS versions
+- Windows Dev History
+    - Prior to Windows was DOS (Disk Operating System)
+    - Early Windows was 16-Bit. Moved to 32-Bit with NT (New Technology)
+    - Windows NT created the Foundation for the Modern Windows ENV
+    - 1981 (Microsoft interface manager) -> 1981 (MS DOS) -> 1985 (Windows 1) -> 1993 (Windows NT) -> 2001 (Windows XP)
+- Windows NT
+    - Developed in 1993
+- Windows Kernel
+    - The windows kernel is the core of Win OS
+    - Sits between Hardware and User-mode software. Manages Low-Level operations like:
+        - Process and Thread Management
+        - Memory Management
+        - I/O Ops
+        - Hardware Abstraction
+        - Security and Access Control
+    - User Mode is a Restricted ENV
+    - Kernel Protection Rings (Logical)
+        - Ring 3: User Mode (Less Secure, More Restricted)
+        - Ring 0: Kernel Mode (More Secure, Less Restricted)
+    - Structure
+        - ***User Mode***:
+            - System Processes and Services
+            - User Applications
+            - Subsystems
+                - Generate User Mode System Calls as requested by apps
+                - Handle Access to subsystem DLLs that expose core windows APIs
+                - Process Communicate with the subsystem, the subsystem uses APIs to talk to the Native API
+                - **WIN32** (**csrss.exe**, **conhost.exe**)
+                    - Most common; Talks to NtDLL.DLL; supports gui, apps, handles I/O
+                    - Client Server Runtime Subsystem (CSRSS)
+                        - Handles Essential Functions of the Win32 subsystem
+                    - CONHOST
+                        - Acts as a middle man between CSRSS and User Apps
+                        - Provides UAC and Management of UI for Apps
+                        - Runs with user permissions rather than system
+                - **POSIX/UNIX System** (legacy)
+                - **WSL** (Windows Subsystem for Linux)
+                    - Used to run Linux binaries on Windows 10
+            - Native API
+            - System Processes
+                - **SMSS**: First user-mode process started by the windows kernel buring boot. Set's up session ENV
+                - **Winlogon**: The Logon process
+                - **Wininit**: Initialization Process
+                    - **SCM** (Service Control Manager) | services.exe: Manages system services
+                    - **LSA** (Local Security Authority) lsass.exe | Manages security and authentication
+                    - **LSM** (Local Session Manager): Handles Session Connect and Disconnect
+                - **Explorer**: File Explorer. Connect User to the file system
+                - **Task Manager**: Manages Process. (start, stop, etc.)
+                - **WOW64**: Translates between 32 and 64-bit apps
+- API and System Calls
+    - API (Application Programing Interface)
+        - How
+    - System Calls
+        - What
+- Common DLLs
+    - Kernel32.dll -> Basic OS Funcs (memory, threads, I/O)
+    - Advapi32.dll -> Advanced APIs (registry, services, security)
+    - KERNELBASE.dll -> Combination of Kernel32.dll and Advapi32.dll
+    - User32.dll -> GUI functions (windows, buttons, input)
+    - GDI32.dll -> Graphics rendering
 
 ----
 
