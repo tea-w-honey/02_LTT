@@ -463,6 +463,7 @@ Examples:
     - 1981 (Microsoft interface manager) -> 1981 (MS DOS) -> 1985 (Windows 1) -> 1993 (Windows NT) -> 2001 (Windows XP)
 - Windows NT
     - Developed in 1993
+    - NTOSKRNL.exe (runs the kernel)
 - Windows Kernel
     - The windows kernel is the core of Win OS
     - Sits between Hardware and User-mode software. Manages Low-Level operations like:
@@ -477,9 +478,19 @@ Examples:
         - Ring 0: Kernel Mode (More Secure, Less Restricted)
     - Structure
         - ***User Mode***:
-            - System Processes and Services
-            - User Applications
-            - Subsystems
+            - ***System Processes and Services***
+                - System Processes
+                    - **SMSS**: First user-mode process started by the windows kernel buring boot. Set's up session ENV
+                    - **Winlogon**: The Logon process
+                    - **Wininit**: Initialization Process
+                        - **SCM** (Service Control Manager) | services.exe: Manages system services
+                        - **LSA** (Local Security Authority) lsass.exe | Manages security and authentication
+                        - **LSM** (Local Session Manager): Handles Session Connect and Disconnect
+                    - **Explorer**: File Explorer. Connect User to the file system
+                    - **Task Manager**: Manages Process. (start, stop, etc.)
+                    - **WOW64**: Translates between 32 and 64-bit apps
+            - ***User Applications***
+            - ***Subsystems***
                 - Generate User Mode System Calls as requested by apps
                 - Handle Access to subsystem DLLs that expose core windows APIs
                 - Process Communicate with the subsystem, the subsystem uses APIs to talk to the Native API
@@ -494,28 +505,81 @@ Examples:
                 - **POSIX/UNIX System** (legacy)
                 - **WSL** (Windows Subsystem for Linux)
                     - Used to run Linux binaries on Windows 10
-            - Native API
-            - System Processes
-                - **SMSS**: First user-mode process started by the windows kernel buring boot. Set's up session ENV
-                - **Winlogon**: The Logon process
-                - **Wininit**: Initialization Process
-                    - **SCM** (Service Control Manager) | services.exe: Manages system services
-                    - **LSA** (Local Security Authority) lsass.exe | Manages security and authentication
-                    - **LSM** (Local Session Manager): Handles Session Connect and Disconnect
-                - **Explorer**: File Explorer. Connect User to the file system
-                - **Task Manager**: Manages Process. (start, stop, etc.)
-                - **WOW64**: Translates between 32 and 64-bit apps
-- API and System Calls
-    - API (Application Programing Interface)
-        - How
-    - System Calls
-        - What
-- Common DLLs
-    - Kernel32.dll -> Basic OS Funcs (memory, threads, I/O)
-    - Advapi32.dll -> Advanced APIs (registry, services, security)
-    - KERNELBASE.dll -> Combination of Kernel32.dll and Advapi32.dll
-    - User32.dll -> GUI functions (windows, buttons, input)
-    - GDI32.dll -> Graphics rendering
+                - Common DLLs
+                    - *Kernel32.dll* -> Basic OS Funcs (memory, threads, I/O)
+                    - *Advapi32.dll* -> Advanced APIs (registry, services, security)
+                    - *KERNELBASE.dll* -> Combination of Kernel32.dll and Advapi32.dll
+                    - *User32.dll* -> GUI functions (windows, buttons, input)
+                    - *GDI32.dll* -> Graphics rendering
+            - ***Native API***
+                - API and System Calls
+                    - API (Application Programing Interface)
+                        - How
+                    - System Calls
+                        - What
+                - *NTDLL.dll*
+                    - Used to communicate between user mode and kernel mode
+                    - Translate to native windows API system calls
+                - User Mode apps must go through the Native API and the Executive
+                    - Takes system calls and translate what needs to happen
+        - ***Kernel Mode***
+            - The Kernel
+                - Manages Low-Level ops
+                    - Interprets Instructions
+                    - Driver Management
+                    - Processor Scheduling and Management
+    - ***Hardware Abstraction Layer*** ( *HAL.dll* )
+        - Acts as an interface between Hardware and the Kernel
+        - Hides Hardware-Specific Differences (Like diferent motherboard chipsets)
+        - Makes windows Portable across platforms (X86, X64, ARM, etc.)
+- Windows File System
+    - Uses either **FAT** or **NTFS**
+    - ***File Allocation Table*** (FAT) (Legacy)
+        - FAT12 - For 12-Bit Floppy systems
+        - FAT16 - For 16-Bit Systems
+        - FAT32 - For 32-Bit Systems; Common in Removeable Devices
+            - Max file size of 4GB
+        - XFAT - Allows for larger files
+    - ***New Technology File System*** (NTFS)
+        - Used for 64-Bit systems
+- Enviromental Variables
+    - Predefined Names that represent file paths
+    - Represented by
+        - %VARNAME%
+    - Common Variables
+        - %APPDATA%
+        - %PATH%
+        - %SYSTEMROOT%
+        - %USERNAME%
+        - %USERPROFILE%
+        - %TEMP% or %TMP%
+        - %RANDOM% -> outputs a random number between 0-32767
+        - %COMPUTERnAME%
+- Drives
+    - Windows Partitioned Drives are called 'Volumes'
+    - C is the default Volume Name, but is not required
+        - Standard Starts at C and works down
+        - A and B where used for floppy's
+    - Remote volumes Start at Z and work up
+- Core Directories
+    - C:\
+    - C:\Windows
+    - C:\Windows\System32 -> Local of essential windows EXEs and DLLs
+    - C:\Users -> User directory as of windows vista
+    - C:\Documents and Settings\Users -> Legacy User Dir
+    - 32 and 64 Bit Specific directories
+        - C:\Program Files -> 64-Bit 3rd party software
+        - C:\Program Files -> 32-Bit 3rd party software
+    - Default Shares
+        - Designed for admin purposes to see information about a system
+        - ADMIN$ - C:\Windows
+        - C$ - C:\
+        - IPC$ - Null*
+    - Remote Drives and Windows UNC
+        - UNC is used to reference Remote Drives
+        - ***Requires \\ at the start of a path***
+        - \\<IP or Hostname>\<Drive Name>\<File Path>
+            - EX: \\GCIC-FS-01\C$\Users\BOB\Desktop\file.txt
 
 ----
 
