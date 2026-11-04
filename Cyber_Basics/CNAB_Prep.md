@@ -578,7 +578,7 @@ Examples:
     - Remote Drives and Windows UNC
         - UNC is used to reference Remote Drives
         - ***Requires \\ at the start of a path***
-        - \\<IP or Hostname>\<Drive Name>\<File Path>
+        - \\\<IP or Hostname\>\\<Drive Name\>\\<File Path\>
             - EX: \\GCIC-FS-01\C$\Users\BOB\Desktop\file.txt
 
 ----
