@@ -653,7 +653,7 @@ Examples:
             3. ***HKCU***
                 - Shortcut to key of the current user
                 - Derived from: HKU\Current User\
-            4. **HKCR** (hive key classes Root)
+            4. **HKCR** (Hive Key Classes Root)
                 - Used to associate file extensions with the applications meant to open them
                 - combination of the outputs of 2 keys
                     - HKLM\Software\Classes\Root
@@ -687,6 +687,18 @@ Examples:
     - Iclude Access Control Entries (ACE) applied to objects
         - Types
             - *Allow, Deny, Injerited, Explicit*
+- Kerberos
+    - Single Sign-on (Centralized Authentication)
+        - Prioritizes Convienence
+    - Domain Controller (Key Distrubution Center)
+        - Runs TGS (Ticket Granting Service)
+    - Process
+        1. User Sends Uname & Passwd + Encrypted Timestamp
+        2. DC sends TGT (Ticket Granting Ticket)
+        3. User Sends TGT to get ST (service Ticket) in order to get access to a server
+        4. DC send ST
+        5. User sends ST to the Server to access a service
+        6. Repeat 3-5 as needed for each seperate service
 
 ----
 
