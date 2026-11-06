@@ -752,6 +752,7 @@ for (int i = 0; i <= 10; i++) {
     printf("We are on loop: %d\n", i);
 }
 ```
+
     - while loop
         - Commonly used within the context of a near infinate loop
         - EX:
@@ -768,6 +769,7 @@ while (i == 0) {
     }
 }
 ```
+
     - Escape characters in C strings
         - \n -> new line
         - \t -> tab
