@@ -807,7 +807,7 @@ while (i == 0) {
             - XMAS -> Sends with Fin/Psh/Urg flags set; a closed port will respond rst/ack
             - FIN -> Sends with fin flag set; closed sends rst flag; open will drop or reply with fin/ack
             - NULL -> sends with no flags set; closed will rst; open will drop
-### Malware
+### Malware and Prevention
 - Virus
     - requires user interaction to propogate
 - Worms
@@ -829,4 +829,37 @@ while (i == 0) {
     - Maclicious actions triggered by a specific condition
 - Wiper
     - Permanently destroys data
+- Prevention
+    - IDS/IPS
+        - IDS -> Just detects
+        - IPS -> Can detect and take actions to stop
+        - Types
+            - Rule-based -> IDs traffic based on pre-configured rules
+            - Behavior-based (heuristic) -> IDs traffic based on traffic behavior
+        - Deployment modes
+            - In-line -> Can slow traffic; Reads traffic as it comes in
+            - Out of line (TAP) -> Creates copies and sends to the IDS/IPS system to scan
+    - Firewalls
+        - External barrier to a network
+        - Most operate on the network layer and focus on IP:Port
+        - Work on simple Block/Allow basis
+        - Two Types:
+            - Stateless: just IP/Port
+            - Stateful: Can examine by connection state
+        - NGFW
+            - Deep Packet Inspection
+            - Application Awareness
+            - Break and Inspect (can decrypt to check for sensitive data)
+            - Integration with threat intel feeds
+    - DMZ
+        - Seperate Public Facing servers from internal workstations
+        - WAN -> Edge router -> Firewall1 -> Server Cluster -> Firewall2 -> Internal Network
+    - Encryption
+        - Symmetric
+            - 1 Key (password) to lock and unlock
+            - Protects Data at rest
+        - Asymmetric
+            - 2 Keys to lock unlock
+            - All parties get a Public and Private Key
+            - Protects Data in motion
 [Return to top](#top)
