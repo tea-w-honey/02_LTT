@@ -769,7 +769,6 @@ while (i == 0) {
     }
 }
 ```
-
     - Escape characters in C strings
         - \n -> new line
         - \t -> tab
@@ -791,5 +790,43 @@ while (i == 0) {
     - Not nessecarily the syntax, but rather what the command does
     - Basic windows and linux commands
     - Usefull command reference webtool [ss64](www.ss64.com)
-
+    - Windows
+        - tasklist /v -> displays process information
+        - ipconfig /all -> shows NIC information (ip and mac)
+        - netstat /anop -> displays connection information (foreign ip and port, state, PID)
+    - Linux
+        - ps -elfwwH | top | htop -> displays process information (PID and Parent PID) # items in [] are kernel level tasks
+        - ifconfig -a | ip a(ddress) -> shows NIC information (eth# is legacy names for interfaces, en(s|o)# |wl# |ww#)
+        - netstat -auntp | ss -auntp -> displays connection information
+        - iptables -L -n -v [nat|mangle]-> display firewall information about the system
+    - Nmap
+        - Commonly used to scan for open ports
+        - Default scan options
+            - Stealth -> Sends with syn flag set; sends rst after recieving an ack
+            - TCP Connect -> Completes a full handshake then immediately closes
+            - XMAS -> Sends with Fin/Psh/Urg flags set; a closed port will respond rst/ack
+            - FIN -> Sends with fin flag set; closed sends rst flag; open will drop or reply with fin/ack
+            - NULL -> sends with no flags set; closed will rst; open will drop
+### Malware
+- Virus
+    - requires user interaction to propogate
+- Worms
+    - Can self propogate
+- Trojans
+    - Malware disguided as a legitamate program
+- Ransomware
+    - Encrypts files in order to demand a ransom
+- Spyware
+    - Monitor user activity // monitor activity to serve adds
+- Adware
+    - Displays unwanted adds
+- Rootkits
+    - Hides malicious activity in the kernel/lower levels
+    - Hard to ID and find
+- Keyloggers
+    - Record user keystrokes
+- Logic Bomb
+    - Maclicious actions triggered by a specific condition
+- Wiper
+    - Permanently destroys data
 [Return to top](#top)
