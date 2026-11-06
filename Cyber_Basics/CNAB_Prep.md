@@ -807,7 +807,12 @@ while (i == 0) {
             - XMAS -> Sends with Fin/Psh/Urg flags set; a closed port will respond rst/ack
             - FIN -> Sends with fin flag set; closed sends rst flag; open will drop or reply with fin/ack
             - NULL -> sends with no flags set; closed will rst; open will drop
+
+----
+
 ### Malware and Prevention
+[Return to top](#top)
+
 - Virus
     - requires user interaction to propogate
 - Worms
@@ -860,6 +865,6 @@ while (i == 0) {
             - Protects Data at rest
         - Asymmetric
             - 2 Keys to lock unlock
-            - All parties get a Public and Private Key
+            - All parties get their own Public and Private Key
             - Protects Data in motion
 [Return to top](#top)
