@@ -1,21 +1,26 @@
 # Todo for GLobeTRotter
 
 - Create GLTR Walkthrough
-    - Gather Screenshots
+    - ✓ Gather Screenshots
     - Make PPT slidedeck covering:
         - ✓ GLTR vpn connection
         - ✓ How to get to the homepage
-        - What the Resources are
+        - ✓ What the Resources are
         - Account info
-- Modify Homepage to have Columns for:
+- ✓ Modify Homepage to have Columns for:
     - EIT
     - RCT
     - ECT
     - SST
-    - Segment Proxmox by Roles
-- Add 3 Analyst workstations for SST
+- ✓ Segment Proxmox by Roles
+    - EIT (RBY)
+    - RCT (RB)
+    - SST (Y)
+- ✓ Add 3 Analyst workstations for SST
     - Ubuntu
-    - analyst :: servingserioustips
+    - proxmox access
+        - sst :: supersecretteam
+    - analyst :: servingserioustips (supersecretteam)
 - Add a Docker Ubuntu Station (use container options)
 - Update .vimrc and .zshrc files to account for x-*
 - Cleanup Pasteables Doc
@@ -46,11 +51,9 @@
             - OpenProject: Self-hosted project management and planning platform (tasks, Gantt charts, agile boards).
             - GitLab: Self-hosted Git repository hosting with built-in CI/CD, issue tracking, and DevOps tooling.
     - Segment Proxmox by Roles
-    - Add 3 Analyst workstations for SST
-        - Ubuntu
-        - analyst :: servingserioustips
+        - SST
     - Add a Docker Ubuntu Station (use container options)
-- Homepage cleanup
+- [[ Homepage cleanup
     - EIT: (RBY)
         - NextCloud
         - OpenProject
@@ -71,6 +74,6 @@
     - SST: (Blue and Yellow)
         - NextCloud
         - Element
-        - Proxmox -> Ubuntu Machines (4GB ram/what can be used for storage)
+        - Proxmox -> Ubuntu Machines (4GB ram/what can be used for storage) ]]
 
 

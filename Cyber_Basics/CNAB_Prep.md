@@ -710,6 +710,84 @@ Examples:
 ## Mod 6: Programming and Commands
 [Return to top](#top)
 
+- Basis of everything in computing
+- For CNAB focus on concepts not syntax
+- Programming Generations
+    - Gen 1: Machine Language (binary)
+    - Gen 2: Assembly
+    - Gen 3: Compiled Languages (C, Python, Etc.)
+- Data Types
+    - Variables
+        - A human readable name given to the address that holds a value.
+        - EX:
+            - `int four = 5`
+                - the variable four holds the value 5
+    - Arrays
+        - Collection or list of elements (typically of the same type)
+        - Data in arrays are called by the index (or position)
+        - Data values in an array typically start at 0
+        - Subtype*
+            - Linked list
+                - commonly a data structure built by the program that holds the next item in the sequence at a different memory address and the previous item holds a pointer to that address
+    - Dictionaries (hash tables)
+        - Holds key-value pairs that used to create associations
+        - simplifies look up methods by placing items in order by value of their hash
+- loops / iteration structures
+    - Used to conduct an action a set number of times
+    - Components
+        - assignment of specific variable*
+        - end condition
+        - incriment or decrement of the variable*
+    - Common loops include: **for**, **while**, and **do while**
 
+- C Programming
+    - Variables
+        - require the declaration of the variable type before the name of the variable
+        - common types: int, char, float, double, long
+    - for loops
+        - i++ / i--
+        - EX:
+```
+for (int i = 0; i <= 10; i++) {
+    printf("We are on loop: %d\n", i);
+}
+```
+    - while loop
+        - Commonly used within the context of a near infinate loop
+        - EX:
+```
+#include <math.h>
+
+int i = 0;
+int a = 1;
+while (i == 0) {
+    if (a < 100) {
+        a = pow(2,a);
+    } else {
+        i = 1;
+    }
+}
+```
+    - Escape characters in C strings
+        - \n -> new line
+        - \t -> tab
+        - \0 -> null
+        - \('|"|%) -> insert the literal character
+- Bash Scripting
+    - variables
+        - assignement
+            - num=5
+        - calls requires a $
+            - echo $num
+    - Loops
+        - for loop
+            - var in $(ls ~/); do ls -la $var; done
+        - while loop
+            - while ping -c 1 $target; do echo "target is up"; done
+                - Will continue while the ping command runs successfully
+- Commands
+    - Not nessecarily the syntax, but rather what the command does
+    - Basic windows and linux commands
+    - Usefull command reference webtool [ss64](www.ss64.com)
 
 [Return to top](#top)
