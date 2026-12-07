@@ -189,13 +189,13 @@ Prepend a `<number>` to repeat a motion that many times.
 2. What topic is covered under line 18?
     - Answer:
 3. is the capital of New Mexico.
-4. Theres an extra Albuquerque word in this line
+4. Theres some extra Santa Fe words in this line
 5. There a missing word in this sentence: "is home to the Ballon Fiesta"
 6. Run this command in your terminal: echo -e "I can copy and paste\n" > test.txt
 7. ls from vim and show the output bellow:
 8. I need help what does help do?
     - Answer:
-9. Clean asd qwe up 7xf this hello world sentence
+9. Clean asd qwe up 7xf this meow world sentence
 10. Organize My grocery list  
     2. Hamburger Patties  
     3. Buns  
