@@ -170,6 +170,8 @@ Prepend a `<number>` to repeat a motion that many times.
 | `:r <filename>` | Insert contents of a file below the cursor  |
 | `:r !<command>` | Insert output of a command below the cursor |
 
+
+
 ---
 
 ### Help
